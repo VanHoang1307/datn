@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng nhập | TLU Smart Parking</title>
+  <link href="/static/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/static/assets/app.css" rel="stylesheet">
+</head>
+<body class="login-page">
+  <main class="login-wrap">
+    <section class="login-brand">
+      <div class="small text-uppercase opacity-75 fw-semibold">Trường Đại học Thủy lợi</div>
+      <h1 class="h2 fw-semibold mt-2 mb-3">TLU Smart Parking</h1>
+      <p class="opacity-75 mb-4">Hệ thống giám sát bãi đỗ ô tô: phát hiện xe bằng YOLOv8m, xác định ô trống theo thời gian thực; nhận dạng biển số ở cổng, thu phí gửi xe và chỉ đường tới chỗ trống.</p>
+      <ul class="list-unstyled small opacity-75 mb-0">
+        <li class="mb-2"><i class="bi bi-camera-video me-2"></i>Phát hiện ô tô, trạng thái từng ô bằng YOLOv8m</li>
+        <li class="mb-2"><i class="bi bi-upc-scan me-2"></i>Đọc biển số, thu phí ở cổng vào/ra</li>
+        <li class="mb-2"><i class="bi bi-signpost-split me-2"></i>Chỉ đường tới chỗ trống gần cổng nhất</li>
+        <li><i class="bi bi-bar-chart-line me-2"></i>Thống kê, cảnh báo trên Dashboard</li>
+      </ul>
+    </section>
+    <section class="login-form">
+      <h2 class="h4 fw-semibold mb-1">Đăng nhập</h2>
+      <p class="text-secondary small mb-4">Dành cho quản trị viên và nhân viên bãi xe.</p>
+      <form id="loginForm" novalidate>
+        <div class="mb-3">
+          <label class="form-label" for="username">Tên đăng nhập</label>
+          <input class="form-control" id="username" name="username" autocomplete="username" required autofocus>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="password">Mật khẩu</label>
+          <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="alert alert-danger py-2 small d-none" id="loginError"></div>
+        <button class="btn btn-primary w-100" type="submit" id="loginButton">Đăng nhập</button>
+      </form>
+    </section>
+  </main>
+<script>
+document.getElementById('loginForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const error = document.getElementById('loginError');
+  const button = document.getElementById('loginButton');
+  error.classList.add('d-none');
+  button.disabled = true;
+  try {
+    const response = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        username: document.getElementById('username').value.trim(),
+        password: document.getElementById('password').value,
+      }),
+    });
+    if (!response.ok) {
+      const body = await response.json().catch(() => ({}));
+      throw new Error(typeof body.detail === 'string' ? body.detail : 'Đăng nhập không thành công');
+    }
+    location.href = '/';
+  } catch (e) {
+    error.textContent = e.message;
+    error.classList.remove('d-none');
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

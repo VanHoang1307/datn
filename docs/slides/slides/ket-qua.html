@@ -1,0 +1,23 @@
+<section id="ket-qua" class="dark" lang="vi">
+<p class="eyebrow">05 · KIỂM THỬ, ĐÁNH GIÁ</p>
+<h2 class="title">Xác định đúng 98,67% trạng thái vị trí đỗ</h2>
+<div class="grid3" style="grid-template-columns:1fr 1fr 1fr 1fr">
+<div class="card rise" style="--i:0"><p class="tag">PHÁT HIỆN Ô TÔ</p><p class="num">0,988</p><p class="num-label">mAP@0.5 trên 25 ảnh kiểm tra, 3.920 xe</p></div>
+<div class="card rise" style="--i:1"><p class="tag">ĐỘ CHÍNH XÁC Ô</p><p class="num">98,67%</p><p class="num-label">Accuracy trên 7.875 lượt ô (25 ảnh × 315 ô); mục tiêu &gt; 95%</p></div>
+<div class="card rise" style="--i:2"><p class="tag">CÂN BẰNG</p><p class="num">0,986</p><p class="num-label">F1 · Precision 0,988 · Recall 0,984</p></div>
+<div class="card rise" style="--i:3"><p class="tag">ĐẾM XE</p><p class="num">3,44</p><p class="num-label">xe/ảnh sai số trung bình (MAE), khoảng 1%</p></div>
+</div>
+<div class="row" style="margin-top:48px;align-items:center">
+<div class="cm rise" style="--i:4">
+<p></p><p class="h">Dự đoán: có xe</p><p class="h">Dự đoán: trống</p>
+<p class="h" style="align-self:center">Thực tế: có xe</p><p class="c ok">3.788<span>đúng (TP)</span></p><p class="c bad">60<span>bỏ sót (FN)</span></p>
+<p class="h" style="align-self:center">Thực tế: trống</p><p class="c bad">45<span>báo nhầm (FP)</span></p><p class="c ok">3.982<span>đúng (TN)</span></p>
+</div>
+<div class="col" style="gap:16px">
+<p class="body">Lỗi bỏ sót và báo nhầm tương đương nhau: hệ thống không thiên về một phía.</p>
+<p class="note">Trạng thái thật tính từ nhãn gốc bằng cùng thuật toán gán ô; ngưỡng tin cậy 0,35. Tập kiểm tra của PUCPR+ cũng là tập kiểm định khi chọn trọng số tốt nhất.</p>
+</div>
+</div>
+<div class="footer"><p>Nguyễn Văn Hoàng · TLU Smart Parking</p><div class="pno"></div></div>
+<aside>Đây là kết quả chính. Ở mức phát hiện ô tô, mô hình đạt mAP 0,988. Ở mức vị trí đỗ, em so 7.875 lượt ô: trạng thái thật tính từ nhãn gốc, trạng thái dự đoán tính từ xe mà YOLOv8m phát hiện. Hệ thống đúng 98,67%, vượt mục tiêu 95%; F1 0,986; sai số đếm trung bình 3,44 xe trên ảnh khoảng 300 xe. Ma trận nhầm lẫn cho thấy 60 ô bỏ sót và 45 ô báo nhầm, tương đương nhau. Một lưu ý trung thực: tập kiểm tra của PUCPR+ cũng là tập dùng để chọn trọng số tốt nhất, nên kết quả có thể lạc quan hơn một chút.</aside>
+</section>

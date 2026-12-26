@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh hoạ YOLOv8m và YOLOv8n</title>
+<meta name="claude:search" content="Trang minh hoạ tương tác cách hai cỡ mô hình phát hiện đối tượng YOLOv8m và YOLOv8n nhìn ảnh camera bãi đỗ ô tô và ảnh biển số xe. Người xem đổi lưới dự đoán, kéo ngưỡng độ tin cậy và bật tắt bước bỏ khung trùng để thấy khung xuất hiện hay biến mất. Nền trắng, tiêu đề chữ có chân, ảnh camera với các ô lưới phát sáng màu vàng. Còn gọi là bài giải thích YOLO, minh hoạ object detection, NMS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Spectral:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#585c6b,#a6a9bb);--line:light-dark(#e2e4ec,#2a2c3d);--soft:light-dark(#f3f4f8,#161827);--acc:light-dark(#1d2bd8,#8f98ff);--n:light-dark(#9ba2f0,#4f58b8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Spectral,'Times New Roman',serif;font-weight:500;line-height:1.06;margin:0 0 .45em}
+h1{font-size:clamp(34px,5.2vw,52px);max-width:16em}
+h2{font-size:clamp(28px,3.8vw,40px)}
+h3{font-size:19px;line-height:1.3;margin:2.2em 0 .5em}
+p{margin:0 0 1em}
+img{max-width:100%;display:block}
+a{color:var(--acc)}
+.band{padding-block:clamp(28px,4.5vw,64px);padding-inline:max(5vw,16px)}
+.band+.band{border-top:1px solid var(--line)}
+.col{max-width:740px;margin-inline:auto}
+.wide{max-width:1240px;margin-inline:auto}
+.lead{font-size:clamp(17px,1.9vw,20px);max-width:44em}
+.small{font-size:14px;color:var(--mute)}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:999px;font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.pipe{display:grid;gap:18px;margin-top:28px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:14px;border-radius:14px;background:var(--soft)}
+.row figure{margin:0;flex:1 1 180px}
+.row figure img{border-radius:8px}
+.row figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.go{flex:none;color:var(--mute);font-size:22px}
+.model{flex:none;padding:10px 14px;border-radius:10px;background:var(--acc);color:var(--bg);line-height:1.25}
+.model b{display:block;font-size:18px}
+.model span{font-size:13px;opacity:.9}
+.model.n{background:var(--n);color:light-dark(#14110f,#fff)}
+.plate{flex:none;font:600 22px/1 Inter,sans-serif;letter-spacing:.02em;padding:12px 14px;border:2px solid var(--ink);border-radius:6px;background:light-dark(#fff,#0d0e18)}
+.step{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:0 12px;margin-top:2.4em}
+.step>.num{font:500 28px/1 Spectral,'Times New Roman',serif;color:var(--acc)}
+.step h3{margin:0 0 .4em}
+.fig{margin:16px 0 4px}
+.stage{position:relative;border-radius:10px;overflow:hidden;background:#0b0c16;touch-action:pan-y}
+.stage canvas{display:block;width:100%}
+.tip{position:absolute;pointer-events:none;background:rgba(10,12,30,.88);color:#fff;font-size:13px;padding:5px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-130%)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:12px 0}
+.seg{display:flex;flex-wrap:wrap;gap:6px;border:0;margin:0;padding:0}
+.seg legend{font-size:14px;color:var(--mute);margin-bottom:4px;padding:0}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:15px}
+.seg input:checked+label{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.seg input:focus-visible+label{outline:2px solid var(--acc);outline-offset:2px}
+.range{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;flex:1 1 260px}
+.range input{flex:1;accent-color:var(--acc);height:28px}
+.range output{font-variant-numeric:tabular-nums;font-weight:600;min-width:2.6em}
+.check{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--acc)}
+input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.figs{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.figs figure{margin:0;flex:1 1 280px}
+figure img{border-radius:10px}
+.legend{flex:1 1 260px;font-size:15.5px}
+.legend p{margin:0 0 .8em}
+.legend img{display:inline-block;vertical-align:middle;image-rendering:pixelated;border:1px solid var(--line);border-radius:2px;margin-right:6px}
+.tag{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;background:#1d2bd8;color:#fff;font-weight:600;font-size:13px;vertical-align:1px}
+.ybox{display:inline-block;width:20px;height:14px;border:3px solid rgb(255,215,0);vertical-align:-1px}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.count{display:flex;flex-wrap:wrap;gap:8px 28px;margin:10px 0}
+.count div{font-size:14px;color:var(--mute)}
+.count b{display:block;font:500 34px/1.05 Spectral,'Times New Roman',serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.count .acc b{color:var(--acc)}
+.qa{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;align-items:center;margin:18px 0}
+.qa svg{width:min(300px,100%);height:auto}
+ol.q{margin:0;padding-left:1.2em}
+ol.q li{margin-bottom:.4em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.chips span{font:600 20px/1 Inter,sans-serif;padding:10px 12px;border-radius:8px;background:rgb(255,215,0);color:#14110f}
+.chips span.sep{background:none;color:var(--mute);padding:10px 2px}
+.arch{display:grid;gap:10px;margin:18px 0}
+.arch .l{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 12px;align-items:center}
+.arch .name{font-size:14px;color:var(--mute);line-height:1.25}
+.bars{display:grid;gap:3px}
+.bar{height:14px;border-radius:3px;background:var(--acc);display:flex;align-items:center}
+.bar.n{background:var(--n)}
+.bar i{font-style:normal;font-size:12.5px;line-height:1;white-space:nowrap;padding-left:calc(100% + 6px);color:var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute)}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--acc);margin-right:6px;vertical-align:-1px}
+.key span.n::before{background:var(--n)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:18px}
+.card{padding:20px;border-radius:14px;background:var(--soft)}
+.card h3{margin-top:0}
+.card ul{margin:0;padding-left:1.1em}
+.card li{margin-bottom:.45em}
+.big{display:flex;flex-wrap:wrap;gap:14px 40px;margin:18px 0}
+.big div{font-size:14px;color:var(--mute)}
+.big b{display:block;font:500 clamp(30px,4vw,44px)/1.05 Spectral,'Times New Roman',serif;color:var(--ink)}
+.big b em{font-style:normal;color:var(--acc)}
+blockquote{margin:16px 0;padding:18px 22px;border-radius:14px;background:var(--soft);font-size:17px}
+blockquote p:last-child{margin:0}
+.copy{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+code{font-size:.92em;overflow-wrap:anywhere}
+@media(max-width:680px){.qa{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.go{transform:rotate(90deg)}.row{flex-direction:column;align-items:stretch}.row .go{align-self:center}.model,.plate{align-self:center;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wide">
+  <h1>YOLOv8m và YOLOv8n nhìn ảnh của bạn như thế nào</h1>
+  <p class="lead">Cả ba mô hình trong TLU Smart Parking làm cùng một việc: chia ảnh thành lưới, cho mỗi ô tự chấm điểm “có vật ở đây không”, rồi giữ lại những khung chắc chắn nhất. Chúng chỉ khác nhau ở độ to. Ô tô trong ảnh bãi nhỏ và đứng sát nhau nên cần bản vừa <b>YOLOv8m</b>. Biển số và ký tự to, rõ, lại cần nhanh, nên bản nhỏ nhất <b>YOLOv8n</b> là đủ.</p>
+  <div class="pipe">
+   <div class="row">
+    <figure><img src="img/bai_dau_vao.jpg" alt="Ảnh camera bãi đỗ, khoảng 120 ô tô"><figcaption>Ảnh camera bãi</figcaption></figure>
+    <span class="go" aria-hidden="true">→</span>
+    <div class="model"><b>YOLOv8m</b><span>25,9 triệu tham số</span></div>
+    <span class="go" aria-hidden="true">→</span>
+    <figure><img src="img/bai_ket_qua.jpg" alt="Kết quả: ô đỏ có xe, ô xanh trống"><figcaption id="hero-bai">121 khung ô tô, gán vào 315 ô</figcaption></figure>
+   </div>
+   <div class="row">
+    <figure><img src="img/cong_goc.jpg" alt="Ảnh ô tô dừng ở cổng"><figcaption>Ảnh camera cổng</figcaption></figure>
+    <span class="go" aria-hidden="true">→</span>
+    <div class="model n"><b>YOLOv8n</b><span>tìm biển số</span></div>
+    <span class="go" aria-hidden="true">→</span>
+    <figure><img src="img/bien_so_dau_vao.png" alt="Vùng biển số đã cắt ra"><figcaption>Vùng biển số cắt ra</figcaption></figure>
+    <span class="go" aria-hidden="true">→</span>
+    <div class="model n"><b>YOLOv8n</b><span>tìm ký tự</span></div>
+    <span class="go" aria-hidden="true">→</span>
+    <div class="plate" id="hero-plate">51F-065.32</div>
+   </div>
+  </div>
+  <p class="small" style="margin-top:14px">Mọi hình trên trang là kết quả thật của các mô hình trong đồ án, chạy trên ảnh <code>1855_Sunny.jpg</code> (tập kiểm tra PUCPR+, mô hình chưa thấy khi huấn luyện) và <code>CarLongPlate405.jpg</code> (ảnh mẫu của camera cổng).</p>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Các phần">
+ <a href="#bai">Ảnh bãi · YOLOv8m</a><a href="#cong">Ảnh cổng · YOLOv8n</a><a href="#khac">n và m khác nhau ở đâu</a><a href="#hoi">Nếu hội đồng hỏi</a>
+</nav>
+
+<section class="band" id="bai">
+ <div class="col">
+  <h2>YOLOv8m tìm 121 chiếc ô tô trong một ảnh bãi</h2>
+  <p>Đây là bài khó nhất của hệ thống. Mỗi 10 giây camera bãi chụp một ảnh 1280 × 720, và YOLOv8m phải khoanh đúng từng chiếc xe, kể cả những chiếc nhỏ xíu ở xa.</p>
+
+  <div class="step"><span class="num">1</span><div>
+   <h3>Ảnh là một lưới điểm ảnh, và được thu nhỏ còn 640 × 384</h3>
+   <p><b>Điểm ảnh là gì?</b> Ảnh số không liền mạch như ảnh in trên giấy. Nó là một tấm lưới gồm rất nhiều ô vuông nhỏ, mỗi ô chỉ mang đúng một màu, giống tranh ghép gạch men hay bảng đèn LED ngoài đường. Mỗi ô như vậy gọi là một <b>điểm ảnh</b> (pixel). Máy lưu mỗi điểm bằng 3 số: lượng màu đỏ, lục, lam, mỗi số từ 0 tới 255. Ảnh camera bãi rộng 1280 và cao 720 điểm ảnh, tức 921.600 điểm. Nói một chiếc xe “20 × 21 điểm ảnh” nghĩa là trên ảnh nó chiếm 20 ô ngang và 21 ô dọc.</p>
+   <p>Mô hình không nhận ảnh gốc. Ảnh được thu nhỏ một nửa (640 × 360), thêm hai dải xám 12 điểm ảnh ở trên và dưới cho chiều cao chia hết cho 32. Thu nhỏ một nửa thì mỗi 2 × 2 điểm ảnh cũ gộp thành 1 điểm, nên chi tiết mất đi. Sau bước này, một chiếc xe điển hình chỉ còn khoảng <b id="car-px">20 × 21</b> điểm ảnh.</p>
+  </div></div>
+  <div class="figs wide fig">
+   <figure style="flex:1.4 1 300px"><img src="img/bai_dau_vao.jpg" alt="Ảnh bãi 640 × 384 mà mô hình nhận"><figcaption>Đúng ảnh mô hình nhận: 640 × 384 điểm ảnh.</figcaption></figure>
+   <figure style="flex:1 1 280px"><img src="img/bai_diem_anh.png" alt="Phóng to 18 lần vùng 32 × 32 điểm ảnh quanh một chiếc xe: ô màu nhỏ là điểm ảnh, ô viền trắng là 8 × 8 điểm ảnh"><figcaption>Phóng to 18 lần một vùng quanh một chiếc xe.</figcaption></figure>
+   <div class="legend">
+    <p><img src="img/bai_diem_anh_goc.png" width="32" height="32" alt="Cùng vùng đó ở đúng cỡ"> Cùng vùng đó, ở đúng cỡ mô hình nhận: chỉ <b><span id="px-n">32 × 32</span> điểm ảnh</b>.</p>
+    <p><span class="tag">A</span> <b>Một điểm ảnh</b>: một ô màu nhỏ, ở đây được vẽ to 18 lần. Máy lưu nó bằng 3 số Đỏ, Lục, Lam từ 0 tới 255 (0, 0, 0 là đen; 255, 255, 255 là trắng). Điểm A trên nóc xe: <b id="px-rgb">Đỏ 255, Lục 254, Lam 253</b>, gần như trắng tinh.</p>
+    <p><span class="tag">B</span> <b>Một ô viền trắng</b>: 8 × 8 = 64 điểm ảnh. Đây là một ô của lưới nhỏ nhất (80 × 48 ô) mà YOLO dùng để chấm điểm “có xe ở đây không” ở bước 2.</p>
+    <p><span class="ybox"></span> <b>Khung vàng</b>: chiếc xe mô hình tìm được, rộng <span id="px-box">17 và cao 23</span> điểm ảnh, tức chỉ phủ khoảng 2 × 3 ô trắng.</p>
+   </div>
+  </div>
+
+  <div class="step"><span class="num">2</span><div>
+   <h3>Mỗi ô lưới tự trả lời ba câu hỏi</h3>
+   <div class="qa">
+    <svg viewBox="0 0 300 190" role="img" aria-label="Một ô lưới đoán khoảng cách tới bốn cạnh khung xe">
+     <g stroke="var(--line)" stroke-width="1">
+      <path d="M30 10V180M70 10V180M110 10V180M150 10V180M190 10V180M230 10V180M270 10V180M10 30H290M10 70H290M10 110H290M10 150H290"/>
+     </g>
+     <rect x="70" y="30" width="160" height="120" rx="4" fill="none" stroke="rgb(255,215,0)" stroke-width="4"/>
+     <rect x="150" y="70" width="40" height="40" fill="var(--acc)"/>
+     <g stroke="var(--ink)" stroke-width="2" marker-end="url(#mui)">
+      <path d="M165 90H76"/><path d="M175 90H224"/><path d="M170 85V36"/><path d="M170 95V144"/>
+     </g>
+     <defs><marker id="mui" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+     <g font-size="13" fill="var(--ink)" font-family="Inter,sans-serif">
+      <text x="88" y="84">trái</text><text x="196" y="84">phải</text><text x="176" y="50">trên</text><text x="176" y="140">dưới</text>
+     </g>
+    </svg>
+    <ol class="q">
+     <li><b>Có tâm của một vật nằm trong ô này không?</b> Trả lời bằng độ tin cậy từ 0 tới 1.</li>
+     <li><b>Khung của vật cách ô bao xa về bốn phía?</b> Trả lời bằng 4 khoảng cách, như bốn mũi tên trong hình.</li>
+     <li><b>Vật đó là gì?</b> Mô hình ô tô chỉ có 1 loại; mô hình ký tự phải chọn 1 trong 30 loại.</li>
+    </ol>
+   </div>
+   <p>YOLOv8 dùng cùng lúc ba lưới: ô 8, 16 và 32 điểm ảnh. Lưới nhỏ bắt vật nhỏ, lưới lớn bắt vật to. Với ảnh bãi có tổng cộng <b>5.040 ô</b>, tất cả trả lời cùng lúc trong một lần chạy. Đó là nghĩa của tên “You Only Look Once”.</p>
+   <p>Ô càng vàng thì mô hình càng tin có tâm một chiếc xe ở đó. Di chuột hoặc chạm lên ảnh để xem điểm của từng ô.</p>
+  </div></div>
+  <div class="wide fig">
+   <fieldset class="seg ctrl" id="luoi-bai-nhom"><legend>Lưới</legend>
+    <input type="radio" name="luoi-bai" id="luoi-bai-0" value="0" checked><label for="luoi-bai-0">Ô 8 điểm ảnh · 80 × 48</label>
+    <input type="radio" name="luoi-bai" id="luoi-bai-1" value="1"><label for="luoi-bai-1">Ô 16 · 40 × 24</label>
+    <input type="radio" name="luoi-bai" id="luoi-bai-2" value="2"><label for="luoi-bai-2">Ô 32 · 20 × 12</label>
+   </fieldset>
+   <div class="stage" id="st-bai-luoi"><canvas aria-label="Ảnh bãi phủ lưới, ô vàng là nơi mô hình tin có xe"></canvas><div class="tip" hidden></div></div>
+   <p class="small" style="margin-top:8px">Lưới 8 điểm ảnh làm việc chính: gần như mọi chiếc xe đều làm sáng một vài ô. Lưới 16 cũng sáng ở một số xe, nên cùng một chiếc xe có thể được cả hai lưới khoanh. Lưới 32 tối hẳn, vì bãi này không có vật nào đủ to cho lưới thô đó.</p>
+  </div>
+
+  <div class="step"><span class="num">3</span><div>
+   <h3>Lọc theo ngưỡng, rồi bỏ khung trùng</h3>
+   <p>Mỗi ô sáng đều đề xuất một khung, nên một chiếc xe thường được vài ô cạnh nhau cùng khoanh. Hệ thống làm hai bước lọc:</p>
+   <ul>
+    <li>bỏ các khung có độ tin cậy dưới ngưỡng <b>0,35</b>;</li>
+    <li>với các khung chồng lên nhau quá 50% (tính theo IoU), chỉ giữ khung có độ tin cậy cao nhất. Bước này gọi là <b>NMS</b>.</li>
+   </ul>
+   <p>Kéo thanh ngưỡng hoặc tắt bước bỏ trùng để thấy điều gì xảy ra.</p>
+  </div></div>
+  <div class="wide fig">
+   <div class="ctrl">
+    <label class="range" for="nguong-bai">Ngưỡng <input type="range" id="nguong-bai" min="0.1" max="0.95" step="0.05" value="0.35"><output id="nguong-bai-ra" for="nguong-bai">0,35</output></label>
+    <label class="check" for="nms-bai"><input type="checkbox" id="nms-bai" checked>Bỏ khung trùng (NMS)</label>
+   </div>
+   <div class="count"><div>Khung đạt ngưỡng<b id="dem-bai-1">768</b></div><div class="acc">Còn lại sau khi bỏ trùng<b id="dem-bai-2">121</b></div><div>Xe thật trong ảnh (nhãn)<b id="dem-bai-3">118</b></div></div>
+   <div class="stage" id="st-bai-khung"><canvas aria-label="Các khung ô tô sau khi lọc"></canvas></div>
+   <p class="small" style="margin-top:8px">Thử ngưỡng 0,10: còn 129 khung, nhiều hơn 118 xe thật. Thử ngưỡng 0,80: chỉ còn 87, sót hơn 30 xe. Tắt bỏ trùng: mỗi xe bị khoanh nhiều lần, 768 khung cho khoảng 120 xe. Đồ án chọn ngưỡng 0,35 dựa trên đường cong ngưỡng trong báo cáo.</p>
+  </div>
+
+  <div class="step"><span class="num">4</span><div>
+   <h3>Từ khung xe ra trạng thái từng ô đỗ</h3>
+   <p>Tới đây mô hình đã xong việc. Phần còn lại là mã của đồ án (<code>app/occupancy.py</code>): mỗi khung xe được gán vào ô đỗ khớp nhất. Ô có xe tô đỏ, ô trống tô xanh. Với ảnh này: <b id="o-co-xe">119 / 315</b> ô có xe.</p>
+  </div></div>
+  <figure class="wide fig"><img src="img/bai_ket_qua.jpg" alt="Ảnh bãi với ô đỏ có xe và ô xanh trống"><figcaption>Kết quả hệ thống hiển thị trên Dashboard: khung vàng là xe, ô đỏ có xe, ô xanh trống.</figcaption></figure>
+ </div>
+</section>
+
+<section class="band" id="cong">
+ <div class="col">
+  <h2>Hai YOLOv8n nối tiếp nhau đọc ra biển 51F-065.32</h2>
+  <p>Ở cổng, mỗi lượt xe chạy hai mô hình nhỏ liền nhau. Cả hai vẫn làm đúng việc như ở ảnh bãi (lưới, chấm điểm, lọc, bỏ trùng), chỉ khác vật cần tìm và cỡ ảnh.</p>
+
+  <div class="step"><span class="num">1</span><div>
+   <h3>YOLOv8n thứ nhất tìm biển số trên ảnh 320 × 224</h3>
+   <p>Ảnh cổng 472 × 303 được thu về 320 × 224, tức chỉ hơn 1.400 ô lưới. Chỉ có một biển, nên chỉ một cụm ô của lưới 8 sáng lên (lưới 16 và 32 tối hẳn), và sau khi lọc còn đúng <b id="dem-bien">1</b> khung (viền trắng).</p>
+  </div></div>
+  <div class="wide fig">
+   <fieldset class="seg ctrl"><legend>Lưới</legend>
+    <input type="radio" name="luoi-cong" id="luoi-cong-0" value="0" checked><label for="luoi-cong-0">Ô 8 · 40 × 28</label>
+    <input type="radio" name="luoi-cong" id="luoi-cong-1" value="1"><label for="luoi-cong-1">Ô 16 · 20 × 14</label>
+    <input type="radio" name="luoi-cong" id="luoi-cong-2" value="2"><label for="luoi-cong-2">Ô 32 · 10 × 7</label>
+   </fieldset>
+   <div class="stage" id="st-cong" style="max-width:720px"><canvas aria-label="Ảnh cổng phủ lưới, ô vàng là nơi mô hình tin có biển số"></canvas><div class="tip" hidden></div></div>
+  </div>
+
+  <div class="step"><span class="num">2</span><div>
+   <h3>Cắt vùng biển, YOLOv8n thứ hai tìm từng ký tự</h3>
+   <p>Hệ thống cắt vùng biển (nới thêm 6% mỗi bên ngang và 12% mỗi bên dọc để không mất nét chữ) rồi thu về 256 × 96. Mỗi ký tự cao khoảng <b id="char-px">35</b> điểm ảnh, gần gấp đôi một chiếc xe trong ảnh bãi (<span class="car-h">21</span> điểm ảnh), lại đứng thưa và tách bạch. Ở đây mỗi ô phải chọn 1 trong 30 loại: 10 chữ số và 20 chữ cái. Di chuột lên ảnh trên để xem ô đó nghĩ là chữ gì.</p>
+  </div></div>
+  <div class="wide fig">
+   <fieldset class="seg ctrl"><legend>Lưới</legend>
+    <input type="radio" name="luoi-ky-tu" id="luoi-ky-tu-0" value="0" checked><label for="luoi-ky-tu-0">Ô 8 · 32 × 12</label>
+    <input type="radio" name="luoi-ky-tu" id="luoi-ky-tu-1" value="1"><label for="luoi-ky-tu-1">Ô 16 · 16 × 6</label>
+    <input type="radio" name="luoi-ky-tu" id="luoi-ky-tu-2" value="2"><label for="luoi-ky-tu-2">Ô 32 · 8 × 3</label>
+   </fieldset>
+   <div class="stage" id="st-ky-tu-luoi" style="max-width:820px"><canvas aria-label="Vùng biển số phủ lưới, ô vàng là nơi mô hình tin có ký tự"></canvas><div class="tip" hidden></div></div>
+   <div class="ctrl" style="margin-top:18px">
+    <label class="range" for="nguong-ky-tu">Ngưỡng <input type="range" id="nguong-ky-tu" min="0.1" max="0.95" step="0.05" value="0.35"><output id="nguong-ky-tu-ra" for="nguong-ky-tu">0,35</output></label>
+    <label class="check" for="nms-ky-tu"><input type="checkbox" id="nms-ky-tu" checked>Bỏ khung trùng (NMS)</label>
+   </div>
+   <div class="count"><div>Khung đạt ngưỡng<b id="dem-kt-1">70</b></div><div class="acc">Còn lại sau khi bỏ trùng<b id="dem-kt-2">8</b></div></div>
+   <div class="stage" id="st-ky-tu-khung" style="max-width:820px"><canvas aria-label="Các khung ký tự sau khi lọc, kèm chữ mô hình đọc được"></canvas></div>
+   <p class="small" style="margin-top:8px">Với ký tự, bước bỏ trùng không phân biệt loại: hai khung chồng nhau là “8” và “B” vẫn bị bỏ bớt, vì một vị trí trên biển chỉ có một ký tự.</p>
+  </div>
+
+  <div class="step"><span class="num">3</span><div>
+   <h3>Mã của đồ án ghép ký tự thành biển số</h3>
+   <p>Mô hình chỉ trả về các khung ký tự lẻ, không theo thứ tự. Mã trong <code>app/plate_text.py</code> làm nốt phần còn lại:</p>
+   <p class="small" style="margin:0">Xếp theo vị trí từ trái sang phải (biển một dòng):</p>
+   <div class="chips" id="chips"></div>
+   <p class="small" style="margin:0">Kiểm tra mẫu biển ô tô Việt Nam (2 số mã tỉnh, sê-ri, 4–5 số) rồi định dạng để hiển thị:</p>
+   <div class="chips" id="chips2"></div>
+   <p>Độ tin cậy của cả biển là độ tin cậy của ký tự kém chắc chắn nhất: <b id="min-conf">0,82</b>.</p>
+  </div></div>
+ </div>
+</section>
+
+<section class="band" id="khac">
+ <div class="col">
+  <h2>n và m là cùng một bản thiết kế, chỉ khác độ to</h2>
+  <p>YOLOv8 có năm cỡ: n, s, m, l, x. Tất cả có cùng số lớp và cùng cách nối các lớp; chỉ khác hai “núm vặn”:</p>
+  <ul>
+   <li><b>Độ rộng:</b> mỗi lớp có bao nhiêu bộ lọc (kênh). Mỗi bộ lọc học nhận ra một kiểu chi tiết, ví dụ cạnh, góc, bánh xe hay mép kính. Nhiều bộ lọc hơn thì phân biệt được nhiều chi tiết hơn.</li>
+   <li><b>Độ sâu:</b> mỗi khối C2f lặp bao nhiêu lần. Lặp nhiều hơn thì mô hình kết hợp chi tiết thành hình khối phức tạp hơn.</li>
+  </ul>
+  <p>Biểu đồ dưới lấy đúng từ hai tệp trọng số của đồ án, là phần trích đặc trưng (lớp 0–9) của mô hình ô tô (m) và mô hình biển số (n).</p>
+  <div class="key"><span class="n">YOLOv8n (biển số)</span><span>YOLOv8m (ô tô)</span></div>
+  <div class="arch" id="arch"></div>
+
+  <div class="big">
+   <div>Số tham số<b>3,1 <span style="color:var(--mute)">→</span> <em>25,9</em> triệu</b>gấp khoảng 8 lần</div>
+   <div>Phép tính cho một ảnh 640<b>8,9 <span style="color:var(--mute)">→</span> <em>79,1</em> GFLOPs</b>gấp khoảng 9 lần</div>
+  </div>
+
+  <h3>Thời gian chạy một ảnh trên máy thử (CPU 2 nhân, không GPU)</h3>
+  <div class="key"><span class="n">YOLOv8n</span><span>YOLOv8m</span></div>
+  <div class="arch" id="speed"></div>
+  <p class="small">Đo ngày 23/12/2026, trung vị 6 lần chạy, khi ứng dụng đang chạy nên dao động khoảng ±20%. Ở dòng ảnh bãi, YOLOv8n là bản gốc COCO chưa huấn luyện cho ô tô; tốc độ chỉ phụ thuộc kiến trúc và cỡ ảnh nên vẫn so sánh được.</p>
+
+  <div class="cols">
+   <div class="card">
+    <h3>Ô tô trong bãi → YOLOv8m</h3>
+    <ul>
+     <li>Xe chỉ còn khoảng <b class="car-px2">20 × 21</b> điểm ảnh, tức 2–3 ô lưới, lại đứng sát nhau. Cần nhiều bộ lọc để tách từng chiếc.</li>
+     <li>Sót một xe là báo sai một ô, và người lái có thể bị chỉ tới ô đã có xe. Độ chính xác quan trọng hơn tốc độ.</li>
+     <li>Camera chụp 10 giây một lần, nên 0,86 giây mỗi ảnh (số đo trung bình trong báo cáo) vẫn thừa thời gian.</li>
+    </ul>
+   </div>
+   <div class="card">
+    <h3>Biển số và ký tự → YOLOv8n</h3>
+    <ul>
+     <li>Mỗi ảnh có một biển; ký tự cao khoảng <b class="char-px2">35</b> điểm ảnh, gần gấp đôi một chiếc xe trong ảnh bãi, và đứng thưa. Bài dễ hơn hẳn, nên mô hình nhỏ đã đạt mAP@0.5 khoảng 0,98–0,99.</li>
+     <li>Xe đang dừng chờ ở cổng, mỗi lượt phải chạy hai mô hình liền nhau. Cả hai bước chỉ mất khoảng 0,2 giây; nếu dùng m sẽ gần 0,9 giây.</li>
+     <li>Tệp trọng số chỉ 6,5 MB, so với 52 MB của YOLOv8m, nên dễ đặt ngay tại máy ở cổng.</li>
+    </ul>
+   </div>
+  </div>
+  <p class="small" style="margin-top:16px">Giới hạn: đồ án chưa huấn luyện thử YOLOv8n cho bài ô tô, nên chưa có số đo độ chính xác của n trên ảnh bãi. Việc chọn m dựa trên kích thước vật, số liệu công bố của Ultralytics trên COCO (m hơn n 12,9 điểm mAP) và kết quả đạt được (98,67% trạng thái ô đúng).</p>
+ </div>
+</section>
+
+<section class="band" id="hoi">
+ <div class="col">
+  <h2>Nếu hội đồng hỏi “vì sao dùng YOLOv8m và YOLOv8n?”</h2>
+  <p>Có thể trả lời gọn như sau, rồi mở trang này nếu hội đồng muốn xem minh hoạ:</p>
+  <blockquote id="tra-loi">
+   <p>Em dùng YOLOv8 vì đây là mô hình phát hiện đối tượng một giai đoạn: chỉ nhìn ảnh một lần nên chạy được trên CPU, lại có sẵn công cụ huấn luyện và trọng số đã học trên COCO để học chuyển giao.</p>
+   <p>Hệ thống có ba việc nhận diện. Ô tô trong ảnh camera bãi rất nhỏ, chỉ khoảng 20 × 21 điểm ảnh sau khi thu về 640, và đứng sát nhau, nên em chọn YOLOv8m, bản cỡ vừa, nhiều bộ lọc hơn để phân biệt chi tiết nhỏ. Mô hình đạt 98,67% trạng thái ô đúng; đổi lại mất khoảng 0,86 giây mỗi ảnh, vẫn đủ cho chu kỳ 10 giây.</p>
+   <p>Biển số và ký tự thì to, rõ, mỗi ảnh chỉ một biển, và xe đang chờ ở cổng nên cần nhanh. Vì vậy em dùng hai mô hình YOLOv8n, bản nhỏ nhất: một mô hình tìm biển, một mô hình tìm từng ký tự. Cả hai bước chỉ mất khoảng 0,2 giây. Phần ghép ký tự thành biển số và gán xe vào ô đỗ là thuật toán em tự viết.</p>
+  </blockquote>
+  <button class="copy" id="chep" type="button">Chép câu trả lời</button>
+  <p class="small" style="margin-top:28px">Trang này được tạo bằng <code>python tools/make_yolo_explainer.py</code>. Lệnh chạy lại chính các mô hình của hệ thống và ghi ảnh, số liệu vào <code>docs/minh_hoa_yolo</code>. Số liệu thời gian lấy từ Bảng 3.4 của tài liệu giải thích.</p>
+ </div>
+</section>
+
+<script src="data.js"></script>
+<script>
+{
+const D = window.DATA;
+const $ = id => document.getElementById(id);
+const nf = (v, d) => Number(v).toLocaleString('vi-VN', {minimumFractionDigits: d, maximumFractionDigits: d});
+const GOLD = '255,215,0';
+
+const iou = (a, b) => {
+  const ix = Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0]));
+  const iy = Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  const inter = ix * iy, uni = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter;
+  return uni > 0 ? inter / uni : 0;
+};
+const nms = (list, t) => { const kept = []; for (const c of list) if (kept.every(k => iou(c, k) <= t)) kept.push(c); return kept; };
+const radio = name => () => Number(document.querySelector(`input[name="${name}"]:checked`)?.value || 0);
+
+// Một khung vẽ: ảnh đầu vào của mô hình + lớp vẽ đè; vẽ lại khi đổi cỡ hoặc di chuột.
+function stage(id, data, paint, tipText) {
+  const wrap = $(id), cv = wrap.querySelector('canvas'), ctx = cv.getContext('2d'), tip = wrap.querySelector('.tip');
+  const img = new Image();
+  let ready = false, s = 1, pt = null;
+  const draw = () => {
+    if (!ready) return;
+    const w = wrap.clientWidth, dpr = window.devicePixelRatio || 1;
+    s = w / data.w;
+    const cw = Math.round(w * dpr), ch = Math.round(data.h * s * dpr);
+    if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; cv.style.height = (data.h * s) + 'px'; }
+    ctx.setTransform(dpr * s, 0, 0, dpr * s, 0, 0);
+    ctx.imageSmoothingEnabled = s < 2;
+    ctx.drawImage(img, 0, 0, data.w, data.h);
+    paint(ctx, s, pt);
+    if (tip) {
+      const t = pt ? tipText(pt) : '';
+      tip.hidden = !t;
+      if (t) { tip.textContent = t; tip.style.left = Math.min(Math.max(pt[2], 90), w - 90) + 'px'; tip.style.top = pt[3] + 'px'; }
+    }
+  };
+  img.onload = () => { ready = true; draw(); };
+  img.src = data.image;
+  const ro = new ResizeObserver(draw);
+  ro.observe(wrap);
+  if (tip) {
+    const move = e => { const r = cv.getBoundingClientRect(); pt = [(e.clientX - r.left) / s, (e.clientY - r.top) / s, e.clientX - r.left, e.clientY - r.top]; draw(); };
+    cv.addEventListener('pointermove', move);
+    cv.addEventListener('pointerdown', move);
+    cv.addEventListener('pointerleave', () => { pt = null; draw(); });
+  }
+  return draw;
+}
+
+function heat(data, gridOf, extra) {
+  return (ctx, s, pt) => {
+    const g = data.grids[gridOf()], st = g.stride;
+    ctx.fillStyle = 'rgba(8,10,28,.5)';
+    ctx.fillRect(0, 0, data.w, data.h);
+    for (let r = 0; r < g.rows; r++) for (let c = 0; c < g.cols; c++) {
+      const v = g.score[r * g.cols + c];
+      if (v < 0.02) continue;
+      ctx.fillStyle = `rgba(${GOLD},${Math.min(1, v) * 0.72})`;
+      ctx.fillRect(c * st, r * st, st, st);
+    }
+    ctx.strokeStyle = 'rgba(255,255,255,.14)';
+    ctx.lineWidth = 1 / s;
+    ctx.beginPath();
+    for (let c = 0; c <= g.cols; c++) { ctx.moveTo(c * st, 0); ctx.lineTo(c * st, g.rows * st); }
+    for (let r = 0; r <= g.rows; r++) { ctx.moveTo(0, r * st); ctx.lineTo(g.cols * st, r * st); }
+    ctx.stroke();
+    if (extra) extra(ctx, s);
+    if (pt) {
+      const c = Math.floor(pt[0] / st), r = Math.floor(pt[1] / st);
+      if (c >= 0 && r >= 0 && c < g.cols && r < g.rows) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 2 / s; ctx.strokeRect(c * st, r * st, st, st); }
+    }
+  };
+}
+function heatTip(data, gridOf, say) {
+  return pt => {
+    const g = data.grids[gridOf()], st = g.stride, c = Math.floor(pt[0] / st), r = Math.floor(pt[1] / st);
+    if (c < 0 || r < 0 || c >= g.cols || r >= g.rows) return '';
+    return `Hàng ${r + 1}, cột ${c + 1}: ${say(g, r * g.cols + c)}`;
+  };
+}
+function boxes(data, confOf, nmsOf, labels) {
+  return (ctx, s) => {
+    const list = data.cands.filter(c => c[4] >= confOf()), on = nmsOf();
+    const shown = on ? nms(list, D.nms_iou) : list;
+    ctx.fillStyle = 'rgba(8,10,28,.3)';
+    ctx.fillRect(0, 0, data.w, data.h);
+    ctx.lineWidth = (on ? 2 : 1) / s;
+    for (const c of shown) {
+      ctx.strokeStyle = `rgba(${GOLD},${on ? 1 : 0.3 + 0.6 * c[4]})`;
+      ctx.strokeRect(c[0], c[1], c[2] - c[0], c[3] - c[1]);
+    }
+    if (labels && on) {
+      ctx.font = `600 ${15 / s}px Inter, sans-serif`;
+      ctx.textBaseline = 'top';
+      for (const c of shown) {
+        const t = labels[c[5]], tw = ctx.measureText(t).width + 8 / s, th = 19 / s;
+        const y = c[3] + th <= data.h ? c[3] : c[1] - th;
+        ctx.fillStyle = `rgb(${GOLD})`;
+        ctx.fillRect(c[0], y, tw, th);
+        ctx.fillStyle = '#14110f';
+        ctx.fillText(t, c[0] + 4 / s, y + 2 / s);
+      }
+    }
+  };
+}
+function counts(data, confOf, nmsOf, a, b) {
+  const list = data.cands.filter(c => c[4] >= confOf());
+  $(a).textContent = list.length.toLocaleString('vi-VN');
+  $(b).textContent = nmsOf() ? nms(list, D.nms_iou).length.toLocaleString('vi-VN') : '—';
+}
+
+// Ảnh bãi
+const P = D.park;
+const gridBai = radio('luoi-bai');
+const drawLuoiBai = stage('st-bai-luoi', P, heat(P, gridBai), heatTip(P, gridBai, (g, i) => `độ tin cậy “ô tô” ${nf(g.score[i], 2)}`));
+document.querySelectorAll('input[name="luoi-bai"]').forEach(e => e.addEventListener('change', drawLuoiBai));
+const confBai = () => Number($('nguong-bai').value), nmsBai = () => $('nms-bai').checked;
+const drawKhungBai = stage('st-bai-khung', P, boxes(P, confBai, nmsBai));
+const updBai = () => { $('nguong-bai-ra').textContent = nf(confBai(), 2); counts(P, confBai, nmsBai, 'dem-bai-1', 'dem-bai-2'); drawKhungBai(); };
+$('nguong-bai').addEventListener('input', updBai);
+$('nms-bai').addEventListener('change', updBai);
+updBai();
+$('dem-bai-3').textContent = P.truth;
+$('car-px').textContent = `${P.car_px[0]} × ${P.car_px[1]}`;
+document.querySelectorAll('.car-px2').forEach(e => { e.textContent = `${P.car_px[0]} × ${P.car_px[1]}`; });
+$('o-co-xe').textContent = `${P.occupied} / ${P.slots}`;
+if (P.pixel) {
+  $('px-n').textContent = `${P.pixel.size} × ${P.pixel.size}`;
+  $('px-rgb').textContent = `Đỏ ${P.pixel.rgb[0]}, Lục ${P.pixel.rgb[1]}, Lam ${P.pixel.rgb[2]}`;
+  $('px-box').textContent = `${P.pixel.box[0]} và cao ${P.pixel.box[1]}`;
+}
+$('hero-bai').textContent = `${P.found} khung ô tô → ${P.occupied} / ${P.slots} ô có xe`;
+
+// Ảnh cổng: biển số
+const G = D.gate;
+const gridCong = radio('luoi-cong');
+const plate = nms(G.cands.filter(c => c[4] >= G.conf), D.nms_iou);
+const plateBox = (ctx, s) => { ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5 / s; for (const c of plate) ctx.strokeRect(c[0], c[1], c[2] - c[0], c[3] - c[1]); };
+const drawCong = stage('st-cong', G, heat(G, gridCong, plateBox), heatTip(G, gridCong, (g, i) => `độ tin cậy “biển số” ${nf(g.score[i], 2)}`));
+document.querySelectorAll('input[name="luoi-cong"]').forEach(e => e.addEventListener('change', drawCong));
+$('dem-bien').textContent = plate.length;
+
+// Ký tự
+const C = D.chars;
+const gridKt = radio('luoi-ky-tu');
+const drawLuoiKt = stage('st-ky-tu-luoi', C, heat(C, gridKt), heatTip(C, gridKt, (g, i) => `giống “${C.names[g.cls[i]]}” nhất, độ tin cậy ${nf(g.score[i], 2)}`));
+document.querySelectorAll('input[name="luoi-ky-tu"]').forEach(e => e.addEventListener('change', drawLuoiKt));
+const confKt = () => Number($('nguong-ky-tu').value), nmsKt = () => $('nms-ky-tu').checked;
+const drawKhungKt = stage('st-ky-tu-khung', C, boxes(C, confKt, nmsKt, C.names));
+const updKt = () => { $('nguong-ky-tu-ra').textContent = nf(confKt(), 2); counts(C, confKt, nmsKt, 'dem-kt-1', 'dem-kt-2'); drawKhungKt(); };
+$('nguong-ky-tu').addEventListener('input', updKt);
+$('nms-ky-tu').addEventListener('change', updKt);
+updKt();
+const keptChars = nms(C.cands.filter(c => c[4] >= C.conf), D.nms_iou);
+const hs = keptChars.map(c => c[3] - c[1]).sort((a, b) => a - b);
+const charH = Math.round(hs[Math.floor(hs.length / 2)]);
+$('char-px').textContent = charH;
+document.querySelectorAll('.char-px2').forEach(e => { e.textContent = charH; });
+document.querySelectorAll('.car-h').forEach(e => { e.textContent = P.car_px[1]; });
+const esc = t => String(t).replace(/[&<>"']/g, ch => `&#${ch.charCodeAt(0)};`);
+$('chips').innerHTML = C.order.map(line => line.map(t => `<span>${esc(t)}</span>`).join('')).join('<span class="sep">/</span>');
+const m = C.corrected.match(/^(\d{2})([A-Z]{1,2}\d??)(\d{4,5})$/);
+$('chips2').innerHTML = (m ? [m[1], m[2], m[3]].map(t => `<span>${esc(t)}</span>`).join('<span class="sep">·</span>') : '') +
+  `<span class="sep">→</span><span>${esc(C.display)}</span>`;
+$('hero-plate').textContent = C.display;
+$('min-conf').textContent = nf(C.min_conf, 2);
+
+// Kiến trúc n và m
+const nL = D.arch.n.layers, mL = D.arch.m.layers, maxCh = Math.max(...mL.map(l => l.channels));
+const bar = (cls, pct, txt) => `<div class="bar ${cls}" style="width:${pct}%"><i>${esc(txt)}</i></div>`;
+$('arch').innerHTML = mL.map((l, i) => {
+  const n = nL[i], rep = l.type === 'C2f' ? `, lặp ${n.repeats}` : '', repM = l.type === 'C2f' ? `, lặp ${l.repeats}` : '';
+  return `<div class="l"><div class="name">Lớp ${l.i} · ${esc(l.type)}</div><div class="bars">` +
+    bar('n', n.channels / maxCh * 66, `${n.channels} kênh${rep}`) + bar('', l.channels / maxCh * 66, `${l.channels} kênh${repM}`) + '</div></div>';
+}).join('');
+const SPEED = [['Ảnh bãi, cỡ 640', 0.19, 1.16], ['Tìm biển số, cỡ 320', 0.17, 0.41], ['Đọc ký tự, cỡ 256', 0.06, 0.46]];
+$('speed').innerHTML = SPEED.map(([name, n, mm]) => `<div class="l"><div class="name">${esc(name)}</div><div class="bars">` +
+  bar('n', n / 1.16 * 70, `${nf(n, 2)} giây`) + bar('', mm / 1.16 * 70, `${nf(mm, 2)} giây`) + '</div></div>').join('');
+
+// Chép câu trả lời
+$('chep').addEventListener('click', async () => {
+  const text = [...$('tra-loi').querySelectorAll('p')].map(p => p.textContent.trim()).join('\n\n');
+  try { await navigator.clipboard.writeText(text); $('chep').textContent = 'Đã chép'; }
+  catch { $('chep').textContent = 'Không chép được, hãy bôi đen và chép tay'; }
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

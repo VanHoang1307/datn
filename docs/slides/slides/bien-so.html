@@ -1,0 +1,26 @@
+<section id="bien-so" lang="vi">
+<p class="eyebrow">04 · XÂY DỰNG HỆ THỐNG</p>
+<h2 class="title">Nhận dạng biển số ở cổng vào/ra</h2>
+<div class="flow">
+<p class="box">Ảnh camera cổng</p>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<p class="box on">YOLOv8n tìm biển số</p>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<p class="box on">YOLOv8n đọc ký tự</p>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<p class="box">Ghép chuỗi biển số</p>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<p class="box">Đối chiếu bảng ô tô</p>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<p class="box">Ghi lượt vào/ra</p>
+</div>
+<div class="grid3" style="margin-top:48px">
+<div class="card tight rise" style="--i:0"><p class="tag">1 · GHÉP KÝ TỰ</p><h3>Đọc đúng thứ tự</h3><p class="txt">Bỏ khung trùng, tách biển 1 hay 2 dòng theo vị trí dọc, đọc trái sang phải. Sửa theo vị trí: 2 ký tự đầu là số, ký tự thứ 3 là chữ (0 thành D, 8 thành B).</p></div>
+<div class="card tight rise" style="--i:1"><p class="tag">2 · ĐỐI CHIẾU</p><h3>Xe đã đăng ký hay xe lạ</h3><p class="txt">Khớp đúng với biển số đã chuẩn hoá; lệch đúng 1 ký tự với duy nhất một xe thì nhận là khớp gần đúng; còn lại là xe lạ.</p></div>
+<div class="card tight rise" style="--i:2"><p class="tag">3 · VÀO / RA</p><h3>Lưu, rồi gợi ý chỗ hoặc thu phí</h3><p class="txt">Mỗi lượt ghi vào gate_events kèm ảnh. Xe vào được gợi ý ô trống; xe ra được lập phiếu thu; xe lạ hiện cảnh báo 15 phút.</p></div>
+</div>
+<div class="grow"></div>
+<p class="note">Dữ liệu công khai (GitHub trungdinh22): LP_detection 8.259 ảnh xe có nhãn vùng biển số; OCR 3.833 ảnh biển số có nhãn từng ký tự, 30 lớp.</p>
+<div class="footer"><p>Nguyễn Văn Hoàng · TLU Smart Parking</p><div class="pno"></div></div>
+<aside>Ở cổng, ảnh xe đi qua hai mô hình YOLOv8n em tự huấn luyện: một mô hình tìm vùng biển số, một mô hình tìm từng ký tự. Ký tự được ghép theo dòng, đọc trái sang phải, rồi sửa nhầm lẫn theo quy tắc biển số Việt Nam, ví dụ hai ký tự đầu luôn là số. Biển số được đối chiếu với bảng ô tô: khớp đúng, hoặc lệch một ký tự với duy nhất một xe, thì là xe đã đăng ký; còn lại là xe lạ và hệ thống cảnh báo. Mỗi lượt được lưu vào bảng gate_events; sau đó xe vào được gợi ý chỗ trống, xe ra được tính phí.</aside>
+</section>

@@ -1,0 +1,499 @@
+{
+ "khong_dang_nhap": {
+  "/": 200,
+  "/login": 200,
+  "/api/dashboard": 401
+ },
+ "me": {
+  "id": 1,
+  "username": "admin",
+  "full_name": "Quản trị viên",
+  "role": "admin",
+  "is_active": true,
+  "last_login_at": "2026-12-20T11:56:14",
+  "created_at": "2026-12-09T21:06:44"
+ },
+ "detect_upload": {
+  "http_status": 200,
+  "file": "1854_Sunny.jpg",
+  "id": 826,
+  "camera_id": 1,
+  "captured_at": "2026-12-20T11:56:57.685562",
+  "source_name": "1854_Sunny.jpg",
+  "result_image": "camera_1/20261220_115657_685562.jpg",
+  "car_count": 290,
+  "occupied_count": 282,
+  "free_count": 33,
+  "inference_ms": 1216.8,
+  "model_name": "YOLOv8m (pucpr_yolov8m/best.pt)"
+ },
+ "dashboard": {
+  "area": {
+   "id": 1,
+   "code": "PUCPR",
+   "name": "Khu A - Bãi mô phỏng PUCPR+",
+   "near_full_percent": 85
+  },
+  "total_slots": 315,
+  "occupied_slots": 282,
+  "available_slots": 33,
+  "occupancy_percent": 90,
+  "camera_status": [
+   {
+    "id": 1,
+    "name": "CAM-A1",
+    "status": "active"
+   }
+  ],
+  "data_mode": "live",
+  "updated_at": "2026-12-20T11:56:57+07:00",
+  "last_run": {
+   "id": 826,
+   "camera_id": 1,
+   "captured_at": "2026-12-20T11:56:57",
+   "source_name": "1854_Sunny.jpg",
+   "result_image": "camera_1/20261220_115657_685562.jpg",
+   "car_count": 290,
+   "occupied_count": 282,
+   "free_count": 33,
+   "inference_ms": 1216.8,
+   "model_name": "YOLOv8m (pucpr_yolov8m/best.pt)"
+  },
+  "recent_events": [
+   {
+    "id": 88760,
+    "time": "11:56:57",
+    "slot": "L16",
+    "event_type": "freed",
+    "confidence": null,
+    "run_id": 826,
+    "event": "Ô đỗ chuyển sang trống",
+    "status": "Đã ghi nhận"
+   },
+   {
+    "id": 88759,
+    "time": "11:56:57",
+    "slot": "L15",
+    "event_type": "freed",
+    "confidence": null,
+    "run_id": 826,
+    "event": "Ô đỗ chuyển sang trống",
+    "status": "Đã ghi nhận"
+   },
+   {
+    "id": 88758,
+    "time": "11:56:57",
+    "slot": "L04",
+    "event_type": "freed",
+    "confidence": null,
+    "run_id": 826,
+    "event": "Ô đỗ chuyển sang trống",
+    "status": "Đã ghi nhận"
+   },
+   {
+    "id": 88757,
+    "time": "11:56:57",
+    "slot": "K03",
+    "event_type": "occupied",
+    "confidence": 0.8351,
+    "run_id": 826,
+    "event": "Phát hiện ô tô",
+    "status": "Đã ghi nhận"
+   },
+   {
+    "id": 88756,
+    "time": "11:56:57",
+    "slot": "J13",
+    "event_type": "occupied",
+    "confidence": 0.844,
+    "run_id": 826,
+    "event": "Phát hiện ô tô",
+    "status": "Đã ghi nhận"
+   },
+   {
+    "id": 88755,
+    "time": "11:56:57",
+    "slot": "J10",
+    "event_type": "freed",
+    "confidence": null,
+    "run_id": 826,
+    "event": "Ô đỗ chuyển sang trống",
+    "status": "Đã ghi nhận"
+   },
+   {
+    "id": 88754,
+    "time": "11:56:57",
+    "slot": "J09",
+    "event_type": "freed",
+    "confidence": null,
+    "run_id": 826,
+    "event": "Ô đỗ chuyển sang trống",
+    "status": "Đã ghi nhận"
+   },
+   {
+    "id": 88753,
+    "time": "11:56:57",
+    "slot": "J08",
+    "event_type": "freed",
+    "confidence": null,
+    "run_id": 826,
+    "event": "Ô đỗ chuyển sang trống",
+    "status": "Đã ghi nhận"
+   }
+  ],
+  "alerts": [
+   {
+    "id": 137,
+    "area_id": 1,
+    "level": "near_full",
+    "message": "Bãi xe sắp đầy: Khu A - Bãi mô phỏng PUCPR+ (282/315 vị trí, 90%)",
+    "occupancy_percent": 89.5,
+    "created_at": "2026-12-20T11:56:43",
+    "resolved_at": null
+   }
+  ],
+  "slots_mau": [
+   {
+    "id": "A01",
+    "occupied": false,
+    "status": "free"
+   },
+   {
+    "id": "A02",
+    "occupied": true,
+    "status": "occupied"
+   },
+   {
+    "id": "A03",
+    "occupied": true,
+    "status": "occupied"
+   },
+   {
+    "id": "A04",
+    "occupied": true,
+    "status": "occupied"
+   },
+   {
+    "id": "A05",
+    "occupied": true,
+    "status": "occupied"
+   },
+   {
+    "id": "A06",
+    "occupied": true,
+    "status": "occupied"
+   }
+  ]
+ },
+ "runs": [
+  {
+   "id": 826,
+   "camera_id": 1,
+   "captured_at": "2026-12-20T11:56:57",
+   "source_name": "1854_Sunny.jpg",
+   "result_image": "camera_1/20261220_115657_685562.jpg",
+   "car_count": 290,
+   "occupied_count": 282,
+   "free_count": 33,
+   "inference_ms": 1216.8,
+   "model_name": "YOLOv8m (pucpr_yolov8m/best.pt)"
+  },
+  {
+   "id": 825,
+   "camera_id": 1,
+   "captured_at": "2026-12-20T11:56:52",
+   "source_name": "667_Rainy.jpg",
+   "result_image": "camera_1/20261220_115652_062433.jpg",
+   "car_count": 305,
+   "occupied_count": 293,
+   "free_count": 22,
+   "inference_ms": 6573.4,
+   "model_name": "YOLOv8m (pucpr_yolov8m/best.pt)"
+  },
+  {
+   "id": 824,
+   "camera_id": 1,
+   "captured_at": "2026-12-20T11:56:43",
+   "source_name": "1854_Sunny.jpg",
+   "result_image": "camera_1/20261220_115643_233672.jpg",
+   "car_count": 290,
+   "occupied_count": 282,
+   "free_count": 33,
+   "inference_ms": 10091.5,
+   "model_name": "YOLOv8m (pucpr_yolov8m/best.pt)"
+  },
+  {
+   "id": 823,
+   "camera_id": 1,
+   "captured_at": "2026-12-20T11:56:29",
+   "source_name": "666_Rainy.jpg",
+   "result_image": "camera_1/20261220_115629_303626.jpg",
+   "car_count": 110,
+   "occupied_count": 106,
+   "free_count": 209,
+   "inference_ms": 5145.9,
+   "model_name": "YOLOv8m (pucpr_yolov8m/best.pt)"
+  },
+  {
+   "id": 822,
+   "camera_id": 1,
+   "captured_at": "2026-12-20T11:56:13",
+   "source_name": "665_Rainy.jpg",
+   "result_image": "camera_1/20261220_115613_555915.jpg",
+   "car_count": 120,
+   "occupied_count": 117,
+   "free_count": 198,
+   "inference_ms": 2465.8,
+   "model_name": "YOLOv8m (pucpr_yolov8m/best.pt)"
+  }
+ ],
+ "events": [
+  {
+   "id": 88760,
+   "time": "2026-12-20T11:56:57",
+   "slot": "L16",
+   "event_type": "freed",
+   "confidence": null,
+   "run_id": 826
+  },
+  {
+   "id": 88759,
+   "time": "2026-12-20T11:56:57",
+   "slot": "L15",
+   "event_type": "freed",
+   "confidence": null,
+   "run_id": 826
+  },
+  {
+   "id": 88758,
+   "time": "2026-12-20T11:56:57",
+   "slot": "L04",
+   "event_type": "freed",
+   "confidence": null,
+   "run_id": 826
+  },
+  {
+   "id": 88757,
+   "time": "2026-12-20T11:56:57",
+   "slot": "K03",
+   "event_type": "occupied",
+   "confidence": 0.8351,
+   "run_id": 826
+  },
+  {
+   "id": 88756,
+   "time": "2026-12-20T11:56:57",
+   "slot": "J13",
+   "event_type": "occupied",
+   "confidence": 0.844,
+   "run_id": 826
+  },
+  {
+   "id": 88755,
+   "time": "2026-12-20T11:56:57",
+   "slot": "J10",
+   "event_type": "freed",
+   "confidence": null,
+   "run_id": 826
+  },
+  {
+   "id": 88754,
+   "time": "2026-12-20T11:56:57",
+   "slot": "J09",
+   "event_type": "freed",
+   "confidence": null,
+   "run_id": 826
+  },
+  {
+   "id": 88753,
+   "time": "2026-12-20T11:56:57",
+   "slot": "J08",
+   "event_type": "freed",
+   "confidence": null,
+   "run_id": 826
+  }
+ ],
+ "alerts": [
+  {
+   "id": 137,
+   "area_id": 1,
+   "level": "near_full",
+   "message": "Bãi xe sắp đầy: Khu A - Bãi mô phỏng PUCPR+ (282/315 vị trí, 90%)",
+   "occupancy_percent": 89.5,
+   "created_at": "2026-12-20T11:56:43",
+   "resolved_at": "2026-12-20T11:57:16"
+  },
+  {
+   "id": 136,
+   "area_id": 1,
+   "level": "near_full",
+   "message": "Bãi xe sắp đầy: Khu A - Bãi mô phỏng PUCPR+ (282/315 vị trí, 90%)",
+   "occupancy_percent": 89.5,
+   "created_at": "2026-12-20T11:54:52",
+   "resolved_at": "2026-12-20T11:55:05"
+  },
+  {
+   "id": 135,
+   "area_id": 1,
+   "level": "near_full",
+   "message": "Bãi xe sắp đầy: Khu A - Bãi mô phỏng PUCPR+ (287/315 vị trí, 91%)",
+   "occupancy_percent": 91.1,
+   "created_at": "2026-12-20T11:54:06",
+   "resolved_at": "2026-12-20T11:54:22"
+  },
+  {
+   "id": 134,
+   "area_id": 1,
+   "level": "near_full",
+   "message": "Bãi xe sắp đầy: Khu A - Bãi mô phỏng PUCPR+ (302/315 vị trí, 96%)",
+   "occupancy_percent": 95.9,
+   "created_at": "2026-12-20T11:51:24",
+   "resolved_at": "2026-12-20T11:52:56"
+  },
+  {
+   "id": 133,
+   "area_id": 1,
+   "level": "near_full",
+   "message": "Bãi xe sắp đầy: Khu A - Bãi mô phỏng PUCPR+ (293/315 vị trí, 93%)",
+   "occupancy_percent": 93,
+   "created_at": "2026-12-20T11:50:16",
+   "resolved_at": "2026-12-20T11:50:43"
+  },
+  {
+   "id": 132,
+   "area_id": 1,
+   "level": "near_full",
+   "message": "Bãi xe sắp đầy: Khu A - Bãi mô phỏng PUCPR+ (282/315 vị trí, 90%)",
+   "occupancy_percent": 89.5,
+   "created_at": "2026-12-20T11:47:22",
+   "resolved_at": "2026-12-20T11:47:41"
+  }
+ ],
+ "stats": [
+  {
+   "hour": "2026-12-20 11:00",
+   "runs": 47,
+   "avg_occupied": 145.5,
+   "occupancy_percent": 46.2
+  }
+ ],
+ "evaluation": {
+  "model": "runs\\detect\\pucpr_yolov8m\\weights\\best.pt",
+  "classes": null,
+  "images": 25,
+  "slots_per_image": 315,
+  "conf_threshold": 0.35,
+  "slot_overlap_threshold": 0.3,
+  "car_count_MAE": 3.44,
+  "car_count_RMSE": 4.74,
+  "slot_accuracy": 0.9867,
+  "slot_precision": 0.9883,
+  "slot_recall": 0.9844,
+  "slot_f1": 0.9863,
+  "confusion": {
+   "TP": 3788,
+   "FP": 45,
+   "FN": 60,
+   "TN": 3982
+  },
+  "avg_inference_ms_cpu": 710.9,
+  "by_weather": {
+   "Cloudy": {
+    "images": 8,
+    "car_count_MAE": 2.62,
+    "slot_accuracy": 0.9921,
+    "slot_precision": 0.9889,
+    "slot_recall": 0.9889,
+    "slot_f1": 0.9889
+   },
+   "Rainy": {
+    "images": 9,
+    "car_count_MAE": 4.33,
+    "slot_accuracy": 0.9838,
+    "slot_precision": 0.9906,
+    "slot_recall": 0.9855,
+    "slot_f1": 0.988
+   },
+   "Sunny": {
+    "images": 8,
+    "car_count_MAE": 3.25,
+    "slot_accuracy": 0.9845,
+    "slot_precision": 0.9833,
+    "slot_recall": 0.9785,
+    "slot_f1": 0.9809
+   }
+  }
+ },
+ "cameras": [
+  {
+   "area_id": 1,
+   "name": "CAM-A1",
+   "source_type": "image",
+   "source_url": "datasets/PUCPR+_YOLO/images/val",
+   "status": "active",
+   "id": 1,
+   "frame_width": 1280,
+   "frame_height": 720,
+   "last_frame_at": "2026-12-20T11:57:09"
+  }
+ ],
+ "slots_dem": {
+  "tong": 315,
+  "mau": [
+   {
+    "area_id": 1,
+    "camera_id": 1,
+    "code": "A01",
+    "polygon": [
+     [
+      0.07563,
+      0.02218
+     ],
+     [
+      0.10929,
+      0.02218
+     ],
+     [
+      0.10929,
+      0.04765
+     ],
+     [
+      0.07563,
+      0.04765
+     ]
+    ],
+    "is_active": true,
+    "id": 1,
+    "current_status": "free",
+    "status_updated_at": "2026-12-20T11:56:13"
+   },
+   {
+    "area_id": 1,
+    "camera_id": 1,
+    "code": "A02",
+    "polygon": [
+     [
+      0.08415,
+      0.00877
+     ],
+     [
+      0.1161,
+      0.00877
+     ],
+     [
+      0.1161,
+      0.03423
+     ],
+     [
+      0.08415,
+      0.03423
+     ]
+    ],
+    "is_active": true,
+    "id": 2,
+    "current_status": "free",
+    "status_updated_at": "2026-12-20T11:57:09"
+   }
+  ]
+ }
+}

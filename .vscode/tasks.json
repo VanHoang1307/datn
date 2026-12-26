@@ -1,0 +1,48 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Chuẩn bị MySQL và dữ liệu",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}\\start_demo.ps1", "-PrepareOnly"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "silent", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Chạy demo (giống start_demo.bat)",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}\\start_demo.ps1"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Kiểm thử tự động (pytest)",
+      "type": "process",
+      "command": "D:\\venvs\\datn\\Scripts\\python.exe",
+      "args": ["-m", "pytest", "-v"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": { "PYTHONIOENCODING": "utf-8" }
+      },
+      "dependsOn": "Chuẩn bị MySQL và dữ liệu",
+      "group": { "kind": "test", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Dừng MySQL",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile", "-Command",
+        "$x = @('D:\\xampp', 'C:\\xampp') | Where-Object { Test-Path ($_ + '\\mysql\\bin\\mysqladmin.exe') } | Select-Object -First 1; & ($x + '\\mysql\\bin\\mysqladmin.exe') -u root shutdown; if ($?) { Write-Host 'Đã dừng MySQL.' }"
+      ],
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    }
+  ]
+}

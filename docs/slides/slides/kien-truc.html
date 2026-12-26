@@ -1,0 +1,17 @@
+<section id="kien-truc" lang="vi">
+<p class="eyebrow">03 · PHÂN TÍCH, THIẾT KẾ</p>
+<h2 class="title">Kiến trúc nhiều tầng</h2>
+<div class="row">
+<div class="fig" style="flex:0 0 1100px"><img src="/_blob/bb56775016dd903ed9d729dfc9e51a2e" alt="Sơ đồ kiến trúc: trình duyệt gọi REST API tới máy chủ FastAPI gồm tầng API, vòng giám sát định kỳ, tầng nghiệp vụ (services, gate, fees, guide), xử lý kết quả (gán xe vào ô, ghép ký tự biển số), mô-đun AI (YOLOv8m ô tô, hai YOLOv8n biển số) và tầng dữ liệu 12 bảng; nguồn hình ảnh gồm camera bãi và camera cổng; tệp dữ liệu gồm trọng số mô hình và sơ đồ đường đi trong bãi" style="width:1066px;height:590px;object-fit:contain"></div>
+<div class="col" style="gap:20px">
+<p class="grp"><b>Giao diện SPA</b> gọi REST API, nhận JSON</p>
+<p class="grp"><b>Vòng giám sát</b> định kỳ lấy khung hình từ mọi camera</p>
+<p class="grp"><b>Mô-đun AI:</b> YOLOv8m (ô tô) và hai YOLOv8n (biển số, ký tự), nạp một lần</p>
+<p class="grp"><b>Cổng vào/ra:</b> đọc biển số, đối chiếu xe, rồi gọi thu phí hoặc điều hướng</p>
+<p class="grp"><b>Thu phí, điều hướng:</b> bảng giá theo đối tượng; Dijkstra trên sơ đồ lối đi (tệp JSON)</p>
+<p class="grp"><b>MySQL 12 bảng;</b> ảnh kết quả lưu ở thư mục media</p>
+</div>
+</div>
+<div class="footer"><p>Nguyễn Văn Hoàng · TLU Smart Parking</p><div class="pno"></div></div>
+<aside>Hệ thống theo kiến trúc khách – chủ nhiều tầng. Trình duyệt chạy giao diện một trang, gọi REST API. Máy chủ FastAPI gồm tầng API có xác thực, vòng giám sát định kỳ, tầng nghiệp vụ, mô-đun AI và tầng dữ liệu với MySQL. Mô-đun AI nạp một lần YOLOv8m cho ô tô và hai YOLOv8n cho biển số. Ở cổng, tầng nghiệp vụ đọc biển số, đối chiếu xe, rồi gọi thu phí khi xe ra hoặc điều hướng khi xe vào; sơ đồ lối đi là một tệp JSON. Nhờ phân tầng, có thể đổi camera, mô hình hay CSDL mà không ảnh hưởng phần còn lại.</aside>
+</section>

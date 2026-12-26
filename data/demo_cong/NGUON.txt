@@ -1,0 +1,11 @@
+Ảnh camera cổng mô phỏng cho chức năng nhận diện biển số (TLU Smart Parking).
+
+Nguồn: bộ dữ liệu LP_detection (tập val) của repo github.com/trungdinh22/License-Plate-Recognition
+(ảnh camera cổng bãi xe ô tô tại Việt Nam). Repo không ghi giấy phép; ghi nguồn khi sử dụng.
+Các ảnh này KHÔNG dùng để huấn luyện mô hình phát hiện biển số, và biển số của chúng KHÔNG có
+trong dữ liệu huấn luyện mô hình đọc ký tự (đánh giá khách quan).
+
+dap_an.csv: biển số đúng của từng ảnh, lấy từ nhãn ký tự của bộ OCR cùng repo.
+
+Ghi chú: đáp án của CarLongPlate757.jpg trong nhãn bộ OCR (16G-9160) sai so với biển nhìn thấy trên ảnh;
+đã sửa thành 51G-491.60 sau khi đối chiếu bằng mắt.

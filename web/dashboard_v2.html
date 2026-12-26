@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TLU Smart Parking | Bảng điều hành</title>
+  <style>
+    :root{--ink:#202b38;--muted:#667382;--line:#dfe4e9;--paper:#fff;--canvas:#f2f4f6;--nav:#253443;--nav2:#34485b;--blue:#285f83;--green:#337c5b;--amber:#98671e;--red:#ad4941}
+    *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.45 "Segoe UI",Arial,sans-serif}a{color:inherit;text-decoration:none}
+    .shell{min-height:100vh;display:grid;grid-template-columns:218px minmax(0,1fr)}.side{background:var(--nav);color:#e8edf1;padding:20px 14px}.identity{padding:4px 10px 24px;border-bottom:1px solid #40505e}.identity small{display:block;color:#b9c5ce;font-size:11px;letter-spacing:.08em;text-transform:uppercase}.identity strong{display:block;margin-top:5px;font-size:18px;font-weight:650}.nav-caption{margin:22px 10px 7px;color:#aab7c2;font-size:10px;text-transform:uppercase;letter-spacing:.1em}.nav a{display:block;padding:10px;border-radius:4px;color:#d4dde4;margin:2px 0}.nav a.active{background:var(--nav2);color:#fff}.nav a span{display:inline-block;width:24px;color:#b7c5d0}.side-foot{position:fixed;bottom:17px;width:185px;border-top:1px solid #40505e;padding:13px 9px;color:#aab7c2;font-size:11px}
+    .main{min-width:0}.topbar{height:55px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}.crumb{font-size:12px;color:var(--muted)}.top-right{display:flex;align-items:center;gap:16px;font-size:12px;color:var(--muted)}.user{border-left:1px solid var(--line);padding-left:16px;color:var(--ink)}
+    .page{max-width:1440px;margin:0 auto;padding:26px 28px}.heading{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:18px}.heading h1{font-size:23px;font-weight:620;margin:3px 0 0;letter-spacing:-.02em}.eyebrow{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.date{color:var(--muted);font-size:12px}.demo-note{display:flex;align-items:center;gap:9px;background:#fff9e9;border:1px solid #eadbb8;color:#6f5729;padding:9px 12px;margin:0 0 16px;font-size:12px}.demo-note b{font-weight:650}.demo-dot{width:7px;height:7px;background:#bd8b30;border-radius:50%;flex:none}
+    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.metric{background:var(--paper);border:1px solid var(--line);padding:15px 16px;min-height:104px}.metric-label{font-size:12px;color:var(--muted)}.metric-value{font-size:29px;font-weight:650;letter-spacing:-.035em;margin:6px 0 0}.metric-foot{font-size:11px;color:var(--muted)}.metric.green .metric-value{color:var(--green)}.metric.blue .metric-value{color:var(--blue)}
+    .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,.75fr);gap:16px}.panel{background:#fff;border:1px solid var(--line);margin-bottom:16px}.panel-head{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 15px;border-bottom:1px solid var(--line)}.panel-head h2{font-size:14px;font-weight:620;margin:0}.panel-meta{font-size:11px;color:var(--muted)}.panel-body{padding:15px}.parking-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.bay{min-height:61px;border:1px solid #d7e5dc;background:#f3f8f4;padding:8px 9px}.bay.busy{border-color:#ead9d7;background:#fbf4f3}.bay-top{display:flex;justify-content:space-between;align-items:center}.bay-id{font-size:12px;font-weight:650}.bay-state{font-size:10px;color:var(--green)}.bay.busy .bay-state{color:var(--red)}.bay-rule{height:2px;background:#c4d8ca;margin-top:13px}.bay.busy .bay-rule{background:#e3c8c5}.legend{display:flex;gap:17px;margin-top:13px;font-size:11px;color:var(--muted)}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--green)}.legend .occupied i{background:var(--red)}
+    .photo-wrap{height:222px;background:#e9edf0;position:relative;display:grid;place-items:center;overflow:hidden}.photo-wrap img{height:100%;width:100%;object-fit:cover}.photo-tag{position:absolute;top:10px;left:10px;background:#fff;padding:5px 8px;border:1px solid #d7dde2;font-size:10px;color:#495867}.photo-empty{color:#667382;text-align:center;font-size:12px;padding:20px}.photo-caption{font-size:11px;color:var(--muted);margin-top:9px}.table{width:100%;border-collapse:collapse;font-size:12px}.table th{color:var(--muted);font-size:10px;font-weight:600;text-align:left;text-transform:uppercase;letter-spacing:.04em;padding:0 8px 9px;border-bottom:1px solid var(--line)}.table td{padding:10px 8px;border-bottom:1px solid #edf0f2}.state{color:var(--green);white-space:nowrap}.api-line{display:flex;align-items:center;gap:8px;font-size:12px}.api-dot{width:8px;height:8px;background:var(--green);border-radius:50%}.api-detail{color:var(--muted);font-size:11px;margin:8px 0 0}.meter{height:5px;background:#e8ecef;margin-top:10px}.meter div{height:100%;background:var(--blue);width:0}.footnote{text-align:right;color:#87919a;font-size:10px;padding:0 2px 10px}
+    @media(max-width:900px){.shell{grid-template-columns:1fr}.side{display:none}.metrics{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.side-foot{display:none}}@media(max-width:520px){.page{padding:18px 12px}.topbar{padding:0 12px}.metrics{gap:8px}.metric{padding:12px}.metric-value{font-size:24px}.parking-grid{grid-template-columns:repeat(4,1fr)}.heading{align-items:flex-start;gap:12px;flex-direction:column}.top-right{gap:8px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="identity"><small>Trường Đại học Thủy lợi</small><strong>TLU Smart Parking</strong></div>
+    <div class="nav-caption">Bãi đỗ xe</div>
+    <nav class="nav"><a class="active" href="#overview"><span>▦</span>Tổng quan</a><a href="#bays"><span>▤</span>Vị trí đỗ</a><a href="#photo"><span>▣</span>Ảnh giám sát</a><a href="#events"><span>◷</span>Lịch sử sự kiện</a></nav>
+    <div class="nav-caption">Hệ thống</div><nav class="nav"><a href="#connection"><span>⚙</span>Kết nối API</a></nav>
+    <div class="side-foot">Bản trình diễn đồ án<br>Phạm vi: ô tô</div>
+  </aside>
+  <main class="main">
+    <div class="topbar"><div class="crumb">TLU Smart Parking / Tổng quan</div><div class="top-right"><span id="clock">--</span><span class="user">Quản trị viên</span></div></div>
+    <div class="page" id="overview">
+      <header class="heading"><div><div class="eyebrow">Trung tâm giám sát</div><h1>Bãi đỗ xe — Khu A</h1></div><div class="date">Cập nhật gần nhất: <span id="updated">đang tải</span></div></header>
+      <div class="demo-note"><i class="demo-dot"></i><span><b>Chế độ dữ liệu mẫu</b> · Số liệu dùng để trình diễn kết nối FastAPI với dashboard.</span></div>
+      <section class="metrics">
+        <article class="metric"><div class="metric-label">Sức chứa bãi xe</div><div class="metric-value" id="total">--</div><div class="metric-foot">vị trí đỗ ô tô</div></article>
+        <article class="metric blue"><div class="metric-label">Đang sử dụng</div><div class="metric-value" id="occupied">--</div><div class="metric-foot">vị trí có xe</div></article>
+        <article class="metric green"><div class="metric-label">Còn trống</div><div class="metric-value" id="available">--</div><div class="metric-foot">vị trí có thể sử dụng</div></article>
+        <article class="metric"><div class="metric-label">Tỷ lệ lấp đầy</div><div class="metric-value" id="percent">--%</div><div class="meter"><div id="meter"></div></div></article>
+      </section>
+      <section class="grid">
+        <div>
+          <article class="panel" id="bays"><div class="panel-head"><h2>Tình trạng vị trí đỗ</h2><span class="panel-meta" id="baySummary">Đang tải dữ liệu</span></div><div class="panel-body"><div class="parking-grid" id="slots"></div><div class="legend"><span><i></i>Còn trống</span><span class="occupied"><i></i>Đang có ô tô</span></div></div></article>
+          <article class="panel" id="events"><div class="panel-head"><h2>Sự kiện gần đây</h2><span class="panel-meta">Theo dữ liệu API</span></div><div class="panel-body" style="padding-top:12px"><table class="table"><thead><tr><th>Thời gian</th><th>Vị trí</th><th>Nội dung</th><th>Trạng thái</th></tr></thead><tbody id="eventRows"></tbody></table></div></article>
+        </div>
+        <div>
+          <article class="panel" id="photo"><div class="panel-head"><h2>Ảnh kiểm thử</h2><span class="panel-meta">oto.jpg</span></div><div class="panel-body"><div class="photo-wrap"><img src="/api/test-image" alt="Ảnh kiểm thử oto.jpg" onerror="this.remove();document.getElementById('photoEmpty').hidden=false"><div id="photoEmpty" class="photo-empty" hidden>Chưa tìm thấy oto.jpg trong thư mục đồ án.</div><span class="photo-tag">ẢNH TĨNH · KHÔNG PHẢI CAMERA TRỰC TIẾP</span></div><div class="photo-caption">Ảnh dùng để thử nhận diện. Luồng camera chưa được kết nối.</div></div></article>
+          <article class="panel" id="connection"><div class="panel-head"><h2>Kết nối hệ thống</h2><span class="panel-meta">FastAPI</span></div><div class="panel-body"><div class="api-line"><i class="api-dot" id="apiDot"></i><b id="apiStatus">Đang kết nối...</b></div><div class="api-detail">Dashboard nhận dữ liệu từ <code>/api/dashboard</code> mỗi 5 giây.</div></div></article>
+        </div>
+      </section>
+      <div class="footnote">TLU Smart Parking · Giao diện demo · Dữ liệu mẫu</div>
+    </div>
+  </main>
+</div>
+<script>
+function setClock(){document.getElementById('clock').textContent=new Date().toLocaleString('vi-VN',{dateStyle:'medium',timeStyle:'medium'})}
+async function loadDashboard(){const status=document.getElementById('apiStatus');try{const response=await fetch('/api/dashboard');if(!response.ok)throw new Error('API error');const d=await response.json();document.getElementById('total').textContent=d.total_slots;document.getElementById('occupied').textContent=d.occupied_slots;document.getElementById('available').textContent=d.available_slots;document.getElementById('percent').textContent=d.occupancy_percent+'%';document.getElementById('meter').style.width=d.occupancy_percent+'%';document.getElementById('updated').textContent=new Date(d.updated_at).toLocaleTimeString('vi-VN');document.getElementById('baySummary').textContent=`${d.occupied_slots} / ${d.total_slots} vị trí đang sử dụng`;document.getElementById('slots').innerHTML=d.slots.map(s=>`<div class="bay ${s.occupied?'busy':''}"><div class="bay-top"><span class="bay-id">${s.id}</span><span class="bay-state">${s.occupied?'Có xe':'Trống'}</span></div><div class="bay-rule"></div></div>`).join('');document.getElementById('eventRows').innerHTML=d.recent_events.map(e=>`<tr><td>${e.time}</td><td><b>${e.slot}</b></td><td>${e.event}</td><td class="state">${e.status}</td></tr>`).join('');status.textContent='Đã kết nối';document.getElementById('apiDot').style.background='var(--green)'}catch(error){status.textContent='Mất kết nối';document.getElementById('apiDot').style.background='var(--red)'}}
+setClock();setInterval(setClock,1000);loadDashboard();setInterval(loadDashboard,5000);
+</script>
+</body>
+</html>

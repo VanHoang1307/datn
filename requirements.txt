@@ -1,0 +1,17 @@
+# Cài PyTorch bản CPU trước (máy không có GPU NVIDIA):
+#   python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+# rồi:  python -m pip install -r requirements.txt
+ultralytics==8.4.231
+opencv-python==5.1.0.95
+fastapi==0.166.0
+uvicorn[standard]==0.56.0
+python-multipart==0.0.34
+SQLAlchemy==2.1.10
+PyMySQL==1.2.4
+pillow==13.0.0
+
+# Kiểm thử tự động (python -m pytest)
+pytest==9.2.0
+httpx==0.29.0
+# Tuỳ chọn: so sánh tốc độ ONNX (tools/benchmark_inference.py)
+# onnx==1.23.2  onnxruntime==1.32.0  onnxslim==0.1.99

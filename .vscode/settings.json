@@ -1,0 +1,27 @@
+{
+  "python.defaultInterpreterPath": "D:\\venvs\\datn\\Scripts\\python.exe",
+  "python.terminal.activateEnvironment": true,
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestArgs": ["tests"],
+  "terminal.integrated.env.windows": {
+    "PYTHONIOENCODING": "utf-8"
+  },
+  "files.exclude": {
+    "**/__pycache__": true,
+    ".docx_render_check": true
+  },
+  "files.watcherExclude": {
+    "**/datasets/**": true,
+    "**/media/**": true,
+    "**/runs/**": true,
+    "**/.docx_render_check/**": true
+  },
+  "search.exclude": {
+    "datasets": true,
+    "media": true,
+    "runs": true,
+    ".docx_render_check": true
+  },
+  "files.encoding": "utf8"
+}

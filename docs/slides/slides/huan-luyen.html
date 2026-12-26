@@ -1,0 +1,24 @@
+<section id="huan-luyen" lang="vi">
+<p class="eyebrow">04 · XÂY DỰNG HỆ THỐNG</p>
+<h2 class="title">Huấn luyện YOLOv8m bằng học chuyển giao</h2>
+<div class="row">
+<div class="card" style="flex:0 0 540px;gap:18px">
+<p class="tag">CẤU HÌNH</p>
+<p class="grp"><b>Khởi tạo:</b> trọng số COCO (yolov8m.pt)</p>
+<p class="grp"><b>Huấn luyện:</b> 50 epoch, batch 4, ảnh 640</p>
+<p class="grp"><b>Tối ưu:</b> AdamW (Ultralytics tự chọn), tốc độ học 0,002</p>
+<p class="grp"><b>Tăng cường:</b> mosaic, lật ngang, đổi màu, co giãn</p>
+<p class="grp"><b>10 epoch cuối:</b> tắt mosaic để quen ảnh nguyên vẹn</p>
+</div>
+<div class="col">
+<div class="fig"><img src="/_blob/03544693ab376ec709e2f765f88bc3a8" alt="Biểu đồ huấn luyện: hàm mất mát box loss trên tập huấn luyện và tập test giảm dần; mAP50 đạt khoảng 0,99 và mAP50-95 khoảng 0,64" style="width:1000px;height:363px;object-fit:contain"></div>
+<div class="grid3">
+<div class="card tight"><p class="statnum">0,992</p><p class="num-label">mAP@0.5 ở epoch cuối</p></div>
+<div class="card tight"><p class="statnum">0,639</p><p class="num-label">mAP@0.5:0.95</p></div>
+<div class="card tight"><p class="statnum">1,9 giờ</p><p class="num-label">thời gian huấn luyện</p></div>
+</div>
+</div>
+</div>
+<div class="footer"><p>Nguyễn Văn Hoàng · TLU Smart Parking</p><div class="pno"></div></div>
+<aside>Mô hình được khởi tạo từ trọng số COCO rồi huấn luyện tiếp trên 100 ảnh PUCPR+ trong 50 epoch. Vì chỉ có 100 ảnh, tăng cường dữ liệu rất quan trọng: mosaic ghép bốn ảnh, lật ngang, đổi màu để chịu được khác biệt thời tiết. Hàm mất mát trên tập kiểm tra giảm đều, không quá khớp. mAP ở ngưỡng IoU 0,5 vượt 0,97 từ epoch 12 và ổn định quanh 0,99 từ epoch 20.</aside>
+</section>

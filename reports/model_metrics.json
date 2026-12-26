@@ -1,0 +1,16 @@
+{
+ "model": "runs\\detect\\pucpr_yolov8m\\weights\\best.pt",
+ "dataset": "PUCPR+ (tập test chính thức, 25 ảnh)",
+ "images": 25,
+ "precision": 0.9786,
+ "recall": 0.9705,
+ "mAP50": 0.9879,
+ "mAP50_95": 0.6392,
+ "speed_ms_per_image": {
+  "preprocess": 3.2,
+  "inference": 746.1,
+  "loss": 0.0,
+  "postprocess": 9.1
+ },
+ "note": "Tập test cũng là tập validation khi huấn luyện (chọn best.pt theo tập này)."
+}

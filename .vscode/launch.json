@@ -1,0 +1,75 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "TLU Smart Parking: chạy hệ thống",
+      "type": "debugpy",
+      "request": "launch",
+      "python": "D:\\venvs\\datn\\Scripts\\python.exe",
+      "module": "uvicorn",
+      "args": ["app.main:app", "--host", "127.0.0.1", "--port", "8000"],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONIOENCODING": "utf-8",
+        "TLU_AUTO_DETECT_SECONDS": "10"
+      },
+      "preLaunchTask": "Chuẩn bị MySQL và dữ liệu",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "serverReadyAction": {
+        "pattern": "Uvicorn running on (https?://\\S+)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    },
+    {
+      "name": "TLU Smart Parking: chạy không tự nhận diện (gỡ lỗi API)",
+      "type": "debugpy",
+      "request": "launch",
+      "python": "D:\\venvs\\datn\\Scripts\\python.exe",
+      "module": "uvicorn",
+      "args": ["app.main:app", "--host", "127.0.0.1", "--port", "8000"],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONIOENCODING": "utf-8",
+        "TLU_AUTO_DETECT_SECONDS": "0"
+      },
+      "preLaunchTask": "Chuẩn bị MySQL và dữ liệu",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "serverReadyAction": {
+        "pattern": "Uvicorn running on (https?://\\S+)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    },
+    {
+      "name": "Chạy file Python đang mở",
+      "type": "debugpy",
+      "request": "launch",
+      "python": "D:\\venvs\\datn\\Scripts\\python.exe",
+      "program": "${file}",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      },
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Kiểm thử tự động (pytest)",
+      "type": "debugpy",
+      "request": "launch",
+      "python": "D:\\venvs\\datn\\Scripts\\python.exe",
+      "module": "pytest",
+      "args": ["-v"],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      },
+      "preLaunchTask": "Chuẩn bị MySQL và dữ liệu",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}

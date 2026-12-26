@@ -1,0 +1,26 @@
+{
+ "cpu": "Intel64 Family 6 Model 78 Stepping 3, GenuineIntel",
+ "threads": 2,
+ "imgsz": 640,
+ "images": 12,
+ "results": [
+  {
+   "model": "best.pt",
+   "load_ms": 415,
+   "mean_ms": 861.8,
+   "median_ms": 859.0,
+   "p95_ms": 930.4,
+   "fps": 1.16
+  },
+  {
+   "model": "best.onnx",
+   "load_ms": 49,
+   "mean_ms": 1296.8,
+   "median_ms": 1275.2,
+   "p95_ms": 1457.7,
+   "fps": 0.77
+  }
+ ],
+ "speedup_onnx_vs_pytorch": 0.66,
+ "onnx_file": "D:\\tmp\\tlu_onnx_9kgssl9b\\best.onnx"
+}

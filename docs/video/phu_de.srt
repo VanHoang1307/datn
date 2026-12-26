@@ -1,0 +1,95 @@
+1
+00:00:03,955 --> 00:00:13,806
+Đăng nhập bằng tài khoản quản trị
+
+2
+00:00:13,806 --> 00:00:21,465
+Tổng quan: tổng số ô, ô có xe, ô trống, tỷ lệ lấp đầy; tự làm mới mỗi 5 giây
+
+3
+00:00:21,465 --> 00:00:31,285
+“Nhận diện ngay”: YOLOv8m phát hiện ô tô trên ảnh camera và cập nhật trạng thái 315 ô
+
+4
+00:00:31,285 --> 00:00:35,292
+Ảnh kết quả: khung đỏ là ô có xe, khung xanh là ô trống, hộp vàng là ô tô phát hiện được
+
+5
+00:00:35,292 --> 00:00:48,853
+Biểu đồ tình trạng sử dụng, diễn biến lấp đầy và sơ đồ 315 ô theo 12 hàng A–L
+
+6
+00:00:48,853 --> 00:00:58,808
+Cổng vào/ra: chọn ảnh xe ở cổng; hai mô hình YOLOv8n tìm biển số rồi đọc từng ký tự
+
+7
+00:00:58,808 --> 00:01:04,980
+Xe đã đăng ký: biển số khớp danh sách ô tô, hiện chủ xe và đối tượng
+
+8
+00:01:04,980 --> 00:01:26,104
+Gợi ý ô trống gần cổng nhất theo đường đi (Dijkstra trên sơ đồ lối đi), giữ chỗ 10 phút cho xe này
+
+9
+00:01:26,104 --> 00:01:41,265
+Xe ra: tìm lượt vào gần nhất của cùng biển số, tính phí theo đối tượng và thời gian gửi
+
+10
+00:01:41,265 --> 00:01:47,229
+Nhân viên thu tiền rồi bấm “Đã thu”: phiếu ghi người thu, giờ thu; không thể thu hai lần
+
+11
+00:01:47,229 --> 00:01:54,230
+Thu phí: tiền đã thu hôm nay, phiếu chờ thu, doanh thu 7 ngày và bảng giá theo đối tượng
+
+12
+00:01:54,230 --> 00:02:01,694
+Xe đang trong bãi kèm phí tạm tính nếu ra lúc này; quản trị viên sửa bảng giá trên giao diện
+
+13
+00:02:01,694 --> 00:02:07,761
+Bảng chỉ dẫn đặt ở cổng: số chỗ trống theo làn, ô mời xe tiếp theo và đường đi trên ảnh camera
+
+14
+00:02:07,761 --> 00:02:18,316
+“Gợi ý chỗ cho xe tiếp theo”: ô vừa gợi ý được giữ, xe sau được mời vào ô khác
+
+15
+00:02:18,316 --> 00:02:29,588
+Lịch sử: mỗi lần một ô đổi trạng thái được ghi lại, có thể lọc theo mã ô
+
+16
+00:02:29,588 --> 00:02:39,343
+Từng lần nhận diện: số xe, thời gian suy luận và ảnh kết quả
+
+17
+00:02:39,343 --> 00:02:44,943
+Lượt xe vào/ra: biển số, kết quả đối chiếu, ô gợi ý hoặc phí của từng lượt
+
+18
+00:02:44,943 --> 00:02:57,113
+Thống kê: tỷ lệ lấp đầy theo giờ, giờ cao điểm và độ chính xác của mô hình
+
+19
+00:02:57,113 --> 00:03:02,991
+Cảnh báo: gần đầy (≥ 85%), đầy và lỗi camera; tự đóng khi tình trạng trở lại bình thường
+
+20
+00:03:02,991 --> 00:03:14,813
+Quản lý vị trí đỗ: tìm kiếm, sửa mã ô, vùng ô, trạng thái hoạt động
+
+21
+00:03:14,813 --> 00:03:36,180
+Quản lý ô tô: thêm một xe mới
+
+22
+00:03:36,180 --> 00:03:41,580
+Xoá xe vừa thêm (có hộp thoại xác nhận trước khi xoá)
+
+23
+00:03:41,580 --> 00:03:50,976
+Camera: nguồn ảnh, video, RTSP hoặc webcam; khu vực: ngưỡng cảnh báo
+
+24
+00:03:50,976 --> 00:03:57,630
+Giao diện đáp ứng: dùng được trên điện thoại

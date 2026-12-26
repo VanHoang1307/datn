@@ -1,0 +1,15 @@
+<section id="dieu-huong" class="tint" lang="vi">
+<p class="eyebrow">04 · XÂY DỰNG HỆ THỐNG</p>
+<h2 class="title">Điều hướng: đường đi ngắn nhất từ cổng tới ô trống</h2>
+<div class="row">
+<div class="fig" style="flex:0 0 940px"><img src="/_blob/0c2cd119d125dbcb0f7101f8ae1bf15e" alt="Sơ đồ đường đi trong bãi thử nghiệm vẽ trên ảnh camera: cổng chính, lối vào, đường trục bên phải và năm làn A–B–C, D–E, F–G, H–I, J–K–L tô màu theo các hàng ô; đường nét đứt là đường đi ngắn nhất từ cổng tới ô C20, dài 1055 điểm ảnh, kèm bốn bước chỉ đường" style="width:906px;height:580px;object-fit:contain"></div>
+<div class="col" style="gap:16px">
+<div class="card tight rise" style="--i:0"><p class="tag">1 · SƠ ĐỒ LỐI ĐI</p><p class="txt">12 nút, 11 cạnh, khai báo trong tệp JSON; mỗi hàng ô gắn với một làn.</p></div>
+<div class="card tight rise" style="--i:1"><p class="tag">2 · DIJKSTRA TỪ CỔNG</p><p class="txt">Độ dài tới ô = tới đầu làn gần hơn + dọc làn + vào ô.</p></div>
+<div class="card tight rise" style="--i:2"><p class="tag">3 · GỢI Ý VÀ GIỮ CHỖ</p><p class="txt">Ô trống gần nhất chưa giữ; giữ 10 phút cho xe đó. Chỉ đường bằng lời: rẽ trái, phải.</p></div>
+<p class="note">Ô I28 gần cổng nhất theo đường thẳng nhưng chỉ thứ 7 theo đường đi. Tính cho cả 315 ô: khoảng 7 ms.</p>
+</div>
+</div>
+<div class="footer"><p>Nguyễn Văn Hoàng · TLU Smart Parking</p><div class="pno"></div></div>
+<aside>Để chỉ đường, em khai báo sơ đồ lối đi trên chính ảnh camera: 12 nút và 11 cạnh, mỗi hàng ô gắn với làn phục vụ nó. Dijkstra chạy từ cổng cho khoảng cách tới mọi nút; độ dài tới một ô bằng khoảng cách tới đầu làn gần hơn, cộng đoạn dọc làn và đoạn vào ô. Khi xe vào, hệ thống chọn ô trống có đường đi ngắn nhất và giữ ô đó 10 phút để xe sau không bị gợi ý trùng; hướng rẽ tính từ dấu của tích có hướng giữa hai đoạn liên tiếp. Phải dùng đường đi chứ không dùng đường thẳng: ô I28 gần cổng nhất theo đường thẳng nhưng chỉ đứng thứ 7 theo đường đi. Tính cho cả 315 ô chỉ mất khoảng 7 mili giây.</aside>
+</section>

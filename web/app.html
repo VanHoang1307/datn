@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TLU Smart Parking</title>
+  <link href="/static/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/static/assets/app.css" rel="stylesheet">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><small>Trường Đại học Thủy lợi</small><strong>TLU Smart Parking</strong></div>
+    <div class="nav-caption">Giám sát</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="#dashboard"><i class="bi bi-speedometer2"></i>Tổng quan</a>
+      <a class="nav-link" href="#gate"><i class="bi bi-upc-scan"></i>Cổng vào/ra</a>
+      <a class="nav-link" href="#fees"><i class="bi bi-cash-coin"></i>Thu phí</a>
+      <a class="nav-link" href="#guide"><i class="bi bi-signpost-split"></i>Bảng chỉ dẫn</a>
+      <a class="nav-link" href="#history"><i class="bi bi-clock-history"></i>Lịch sử</a>
+      <a class="nav-link" href="#stats"><i class="bi bi-bar-chart-line"></i>Thống kê</a>
+      <a class="nav-link" href="#alerts"><i class="bi bi-bell"></i>Cảnh báo<span class="badge text-bg-danger d-none" id="alertBadge"></span></a>
+    </nav>
+    <div class="nav-caption">Quản lý</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="#areas"><i class="bi bi-map"></i>Khu vực bãi đỗ</a>
+      <a class="nav-link" href="#slots"><i class="bi bi-grid-3x3-gap"></i>Vị trí đỗ</a>
+      <a class="nav-link" href="#cameras"><i class="bi bi-camera-video"></i>Camera</a>
+      <a class="nav-link" href="#vehicles"><i class="bi bi-car-front"></i>Ô tô</a>
+      <a class="nav-link admin-only" href="#users"><i class="bi bi-people"></i>Tài khoản</a>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-sm btn-outline-secondary menu-toggle" id="menuToggle" aria-label="Mở menu"><i class="bi bi-list"></i></button>
+        <span class="text-secondary small" id="crumb">TLU Smart Parking</span>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <span class="small text-secondary d-none d-md-inline" id="clock"></span>
+        <div class="dropdown">
+          <button class="btn btn-sm btn-light dropdown-toggle" data-bs-toggle="dropdown" id="userMenu">
+            <i class="bi bi-person-circle me-1"></i><span id="userName">...</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><span class="dropdown-item-text small text-secondary" id="userRole"></span></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item" id="changePasswordButton"><i class="bi bi-key me-2"></i>Đổi mật khẩu</button></li>
+            <li><button class="dropdown-item" id="logoutButton"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</button></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+    <main class="page" id="view"></main>
+  </div>
+</div>
+
+<!-- Form thêm/sửa dùng chung -->
+<div class="modal fade" id="formModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <form class="modal-content" id="crudForm" novalidate>
+      <div class="modal-header"><h2 class="modal-title h5" id="formTitle"></h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+      <div class="modal-body" id="formBody"></div>
+      <div class="modal-footer">
+        <div class="text-danger small me-auto" id="formError"></div>
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Huỷ</button>
+        <button type="submit" class="btn btn-primary">Lưu</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Đổi mật khẩu -->
+<div class="modal fade" id="passwordModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <form class="modal-content" id="passwordForm" novalidate>
+      <div class="modal-header"><h2 class="modal-title h5">Đổi mật khẩu</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+      <div class="modal-body">
+        <div class="mb-3"><label class="form-label" for="currentPassword">Mật khẩu hiện tại</label><input class="form-control" type="password" id="currentPassword" autocomplete="current-password" required></div>
+        <div class="mb-3"><label class="form-label" for="newPassword">Mật khẩu mới (ít nhất 8 ký tự)</label><input class="form-control" type="password" id="newPassword" autocomplete="new-password" minlength="8" required></div>
+        <div class="text-danger small" id="passwordError"></div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Huỷ</button><button type="submit" class="btn btn-primary">Đổi mật khẩu</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- Xem ảnh lớn -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title h6" id="imageTitle"></h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+      <div class="modal-body p-0 bg-dark"><img id="imageFull" class="w-100" alt="Ảnh kết quả nhận diện"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toasts"></div>
+
+<script src="/static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="/static/vendor/chartjs/chart.umd.js"></script>
+<script src="/static/assets/app.js"></script>
+</body>
+</html>

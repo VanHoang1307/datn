@@ -1,0 +1,251 @@
+{
+ "summary": {
+  "model": "runs\\detect\\pucpr_yolov8m\\weights\\best.pt",
+  "classes": null,
+  "images": 25,
+  "slots_per_image": 315,
+  "conf_threshold": 0.35,
+  "slot_overlap_threshold": 0.3,
+  "car_count_MAE": 3.44,
+  "car_count_RMSE": 4.74,
+  "slot_accuracy": 0.9867,
+  "slot_precision": 0.9883,
+  "slot_recall": 0.9844,
+  "slot_f1": 0.9863,
+  "confusion": {
+   "TP": 3788,
+   "FP": 45,
+   "FN": 60,
+   "TN": 3982
+  },
+  "avg_inference_ms_cpu": 710.9,
+  "by_weather": {
+   "Cloudy": {
+    "images": 8,
+    "car_count_MAE": 2.62,
+    "slot_accuracy": 0.9921,
+    "slot_precision": 0.9889,
+    "slot_recall": 0.9889,
+    "slot_f1": 0.9889
+   },
+   "Rainy": {
+    "images": 9,
+    "car_count_MAE": 4.33,
+    "slot_accuracy": 0.9838,
+    "slot_precision": 0.9906,
+    "slot_recall": 0.9855,
+    "slot_f1": 0.988
+   },
+   "Sunny": {
+    "images": 8,
+    "car_count_MAE": 3.25,
+    "slot_accuracy": 0.9845,
+    "slot_precision": 0.9833,
+    "slot_recall": 0.9785,
+    "slot_f1": 0.9809
+   }
+  }
+ },
+ "per_image": [
+  {
+   "image": "1063_Cloudy.jpg",
+   "gt_cars": 295,
+   "pred_cars": 306,
+   "gt_occupied": 294,
+   "pred_occupied": 298,
+   "slot_errors": 4
+  },
+  {
+   "image": "1064_Cloudy.jpg",
+   "gt_cars": 8,
+   "pred_cars": 7,
+   "gt_occupied": 8,
+   "pred_occupied": 7,
+   "slot_errors": 1
+  },
+  {
+   "image": "1065_Cloudy.jpg",
+   "gt_cars": 1,
+   "pred_cars": 1,
+   "gt_occupied": 1,
+   "pred_occupied": 1,
+   "slot_errors": 0
+  },
+  {
+   "image": "1066_Cloudy.jpg",
+   "gt_cars": 8,
+   "pred_cars": 8,
+   "gt_occupied": 8,
+   "pred_occupied": 8,
+   "slot_errors": 0
+  },
+  {
+   "image": "1067_Cloudy.jpg",
+   "gt_cars": 13,
+   "pred_cars": 13,
+   "gt_occupied": 13,
+   "pred_occupied": 13,
+   "slot_errors": 0
+  },
+  {
+   "image": "1068_Cloudy.jpg",
+   "gt_cars": 1,
+   "pred_cars": 0,
+   "gt_occupied": 1,
+   "pred_occupied": 0,
+   "slot_errors": 1
+  },
+  {
+   "image": "1069_Cloudy.jpg",
+   "gt_cars": 292,
+   "pred_cars": 294,
+   "gt_occupied": 288,
+   "pred_occupied": 287,
+   "slot_errors": 7
+  },
+  {
+   "image": "1070_Cloudy.jpg",
+   "gt_cars": 291,
+   "pred_cars": 297,
+   "gt_occupied": 287,
+   "pred_occupied": 286,
+   "slot_errors": 7
+  },
+  {
+   "image": "1852_Sunny.jpg",
+   "gt_cars": 201,
+   "pred_cars": 206,
+   "gt_occupied": 198,
+   "pred_occupied": 199,
+   "slot_errors": 3
+  },
+  {
+   "image": "1853_Sunny.jpg",
+   "gt_cars": 242,
+   "pred_cars": 248,
+   "gt_occupied": 237,
+   "pred_occupied": 238,
+   "slot_errors": 11
+  },
+  {
+   "image": "1854_Sunny.jpg",
+   "gt_cars": 298,
+   "pred_cars": 290,
+   "gt_occupied": 290,
+   "pred_occupied": 282,
+   "slot_errors": 12
+  },
+  {
+   "image": "1855_Sunny.jpg",
+   "gt_cars": 118,
+   "pred_cars": 121,
+   "gt_occupied": 117,
+   "pred_occupied": 119,
+   "slot_errors": 6
+  },
+  {
+   "image": "1856_Sunny.jpg",
+   "gt_cars": 32,
+   "pred_cars": 32,
+   "gt_occupied": 32,
+   "pred_occupied": 32,
+   "slot_errors": 0
+  },
+  {
+   "image": "1857_Sunny.jpg",
+   "gt_cars": 1,
+   "pred_cars": 1,
+   "gt_occupied": 1,
+   "pred_occupied": 1,
+   "slot_errors": 0
+  },
+  {
+   "image": "1858_Sunny.jpg",
+   "gt_cars": 42,
+   "pred_cars": 44,
+   "gt_occupied": 41,
+   "pred_occupied": 43,
+   "slot_errors": 4
+  },
+  {
+   "image": "1859_Sunny.jpg",
+   "gt_cars": 106,
+   "pred_cars": 104,
+   "gt_occupied": 105,
+   "pred_occupied": 102,
+   "slot_errors": 3
+  },
+  {
+   "image": "665_Rainy.jpg",
+   "gt_cars": 117,
+   "pred_cars": 120,
+   "gt_occupied": 115,
+   "pred_occupied": 117,
+   "slot_errors": 2
+  },
+  {
+   "image": "666_Rainy.jpg",
+   "gt_cars": 111,
+   "pred_cars": 110,
+   "gt_occupied": 109,
+   "pred_occupied": 106,
+   "slot_errors": 3
+  },
+  {
+   "image": "667_Rainy.jpg",
+   "gt_cars": 299,
+   "pred_cars": 305,
+   "gt_occupied": 294,
+   "pred_occupied": 293,
+   "slot_errors": 7
+  },
+  {
+   "image": "668_Rainy.jpg",
+   "gt_cars": 9,
+   "pred_cars": 9,
+   "gt_occupied": 9,
+   "pred_occupied": 9,
+   "slot_errors": 0
+  },
+  {
+   "image": "669_Rainy.jpg",
+   "gt_cars": 227,
+   "pred_cars": 234,
+   "gt_occupied": 226,
+   "pred_occupied": 225,
+   "slot_errors": 1
+  },
+  {
+   "image": "670_Rainy.jpg",
+   "gt_cars": 328,
+   "pred_cars": 327,
+   "gt_occupied": 309,
+   "pred_occupied": 302,
+   "slot_errors": 11
+  },
+  {
+   "image": "671_Rainy.jpg",
+   "gt_cars": 283,
+   "pred_cars": 292,
+   "gt_occupied": 276,
+   "pred_occupied": 278,
+   "slot_errors": 8
+  },
+  {
+   "image": "672_Rainy.jpg",
+   "gt_cars": 293,
+   "pred_cars": 297,
+   "gt_occupied": 292,
+   "pred_occupied": 290,
+   "slot_errors": 10
+  },
+  {
+   "image": "673_Rainy.jpg",
+   "gt_cars": 304,
+   "pred_cars": 312,
+   "gt_occupied": 297,
+   "pred_occupied": 297,
+   "slot_errors": 4
+  }
+ ]
+}

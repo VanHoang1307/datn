@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+*.pyc
+media/
+datasets/
+runs/detect/predict*/
+*.msi
+~$*
+.docx_render_check/
+*.stackdump
+data/secret_key.txt
+data/admin_password.txt
+reports/*.tmp
+
+# Không đưa lên GitHub (23/12/2026)
+# - lần huấn luyện bỏ dở 7 epoch, trọng số 198 MB vượt giới hạn 100 MB/tệp của GitHub
+runs/detect/pucpr_yolov8m-2/
+# - điểm lưu để huấn luyện tiếp; hệ thống chỉ dùng best.pt
+runs/detect/*/weights/last.pt
+# - trọng số COCO gốc, Ultralytics tự tải khi cần
+/yolov8m.pt
+/yolov8n.pt
+# - video demo 71 MB (nằm trong thư mục bàn giao)
+docs/video/*.mp4

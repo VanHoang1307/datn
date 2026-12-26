@@ -1,0 +1,16 @@
+<section id="csdl" lang="vi">
+<p class="eyebrow">03 · PHÂN TÍCH, THIẾT KẾ</p>
+<h2 class="title">Cơ sở dữ liệu 12 bảng</h2>
+<div class="row" style="gap:40px">
+<div class="col" style="flex:0 0 700px;gap:0">
+<div class="fig"><img src="/_blob/132b4dece6301d9c71aa20b603fe15fe" alt="Sơ đồ quan hệ thực thể gồm 9 bảng: users, parking_areas, cameras, parking_slots, vehicles, detection_runs, slot_events, alerts, gate_events" style="width:648px;height:540px;object-fit:contain"></div>
+<p class="cap">Giám sát bãi và cổng vào/ra: 9 bảng</p>
+</div>
+<div class="col" style="gap:0">
+<div class="fig"><img src="/_blob/0509ed861c37f79bd09ca7844203138f" alt="Sơ đồ quan hệ thực thể của ba bảng thu phí và điều hướng: fee_rates (bảng giá), parking_fees (phiếu thu), slot_suggestions (gợi ý ô), cùng các bảng liên quan users, vehicles, gate_events, parking_slots, parking_areas" style="width:748px;height:540px;object-fit:contain"></div>
+<p class="cap">Thu phí, điều hướng: fee_rates (bảng giá), parking_fees (phiếu thu), slot_suggestions (ô đã gợi ý, giữ chỗ 10 phút)</p>
+</div>
+</div>
+<div class="footer"><p>Nguyễn Văn Hoàng · TLU Smart Parking</p><div class="pno"></div></div>
+<aside>Cơ sở dữ liệu có 12 bảng. Chín bảng bên trái phục vụ giám sát bãi và cổng: khu vực, camera, vị trí đỗ, các lần nhận diện, sự kiện ô, cảnh báo, ô tô, tài khoản và lượt xe qua cổng. Ba bảng bên phải phục vụ thu phí và điều hướng: bảng giá theo đối tượng; phiếu thu, mỗi lượt ra có tối đa một phiếu, ghép với lượt vào gần nhất của cùng biển số; và các ô đã gợi ý kèm đường đi, được giữ trong 10 phút. Vùng ô lưu toạ độ chuẩn hoá nên không phụ thuộc độ phân giải camera.</aside>
+</section>

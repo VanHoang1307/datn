@@ -1,0 +1,109 @@
+{
+  "generated_at": "2026-12-20T17:02:27",
+  "plate_model": "runs\\detect\\bien_so_yolov8n\\weights\\best.pt",
+  "char_model": "runs\\detect\\ky_tu_yolov8n\\weights\\best.pt",
+  "conf": {
+    "plate": 0.4,
+    "char": 0.35
+  },
+  "imgsz": {
+    "plate": 320,
+    "char": 256
+  },
+  "plate_detector": {
+    "precision": 0.9959,
+    "recall": 0.9856,
+    "mAP50": 0.9889,
+    "mAP50_95": 0.6884,
+    "images": null,
+    "dataset": "LP_detection val (toàn bộ 1.652 ảnh: ô tô, xe máy, biển đặc biệt)"
+  },
+  "char_detector": {
+    "precision": 0.9726,
+    "recall": 0.9668,
+    "mAP50": 0.9824,
+    "mAP50_95": 0.7491,
+    "images": null,
+    "dataset": "OCR val, biển số Việt Nam (bỏ nhóm biển số Séc)"
+  },
+  "plate_reading_on_crops": {
+    "images": 583,
+    "exact_match": 0.9125,
+    "char_accuracy": 0.9835,
+    "valid_format": 0.9846
+  },
+  "end_to_end": {
+    "car": {
+      "images": 17,
+      "exact_match": 0.9412,
+      "char_accuracy": 0.9779,
+      "valid_format": 1.0
+    },
+    "motorbike": {
+      "images": 80,
+      "exact_match": 0.9625,
+      "char_accuracy": 0.9943,
+      "valid_format": 1.0
+    },
+    "avg_ms_cpu": 194.9,
+    "note": "Ảnh val LP_detection (mô hình biển số chưa học) có đáp án từ nhãn bộ OCR và bản cắt biển số không nằm trong dữ liệu huấn luyện mô hình ký tự.",
+    "label_corrections": [
+      {
+        "image": "CarLongPlate757.jpg",
+        "label_ocr": "16G-9160",
+        "corrected": "51G-491.60"
+      },
+      {
+        "image": "xemay1943.jpg",
+        "label_ocr": "53Y9-7976",
+        "corrected": "53V9-7976"
+      },
+      {
+        "image": "xemay2031.jpg",
+        "label_ocr": "86H-7991",
+        "corrected": "86H7-9591"
+      },
+      {
+        "image": "xemay2093.jpg",
+        "label_ocr": "51V4-4549",
+        "corrected": "51V4-4579"
+      },
+      {
+        "image": "xemay377.jpg",
+        "label_ocr": "59H1-217.04",
+        "corrected": "59M1-217.04"
+      },
+      {
+        "image": "xemay870.jpg",
+        "label_ocr": "55E1-001.15",
+        "corrected": "59E1-001.79"
+      }
+    ]
+  },
+  "failures": [
+    {
+      "image": "CarLongPlate757.jpg",
+      "group": "car",
+      "expected": "51G-491.60",
+      "predicted": "56A-9160"
+    },
+    {
+      "image": "xemay1523.jpg",
+      "group": "motorbike",
+      "expected": "69B1-322.67",
+      "predicted": "39B1-322.67"
+    },
+    {
+      "image": "xemay1878.jpg",
+      "group": "motorbike",
+      "expected": "61C1-064.03",
+      "predicted": "61T-064.03"
+    },
+    {
+      "image": "xemay649.jpg",
+      "group": "motorbike",
+      "expected": "77Y3-4619",
+      "predicted": "77V3-4619"
+    }
+  ]
+}

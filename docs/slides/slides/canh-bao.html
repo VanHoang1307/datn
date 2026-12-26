@@ -1,0 +1,12 @@
+<section id="canh-bao" lang="vi">
+<p class="eyebrow">03 · PHÂN TÍCH, THIẾT KẾ</p>
+<h2 class="title">Cảnh báo có độ trễ, tự mở và tự đóng</h2>
+<div class="fig"><img src="/_blob/91c185238daa6bd6afdb0bfafe033b89" alt="Biểu đồ trạng thái cảnh báo của một khu vực: bình thường, gần đầy và đầy, với các điều kiện chuyển theo tỷ lệ lấp đầy" style="width:1400px;height:360px;object-fit:contain"></div>
+<div class="grid3" style="margin-top:32px">
+<div class="card tight rise" style="--i:0"><h3>Gần đầy</h3><p class="txt">Mở khi tỷ lệ ≥ 85%, chỉ đóng khi giảm dưới 80%: không bật tắt liên tục quanh ngưỡng.</p></div>
+<div class="card tight rise" style="--i:1"><h3>Lỗi camera</h3><p class="txt">Mở khi không đọc được khung hình; tự đóng khi camera xử lý thành công trở lại.</p></div>
+<div class="card tight rise" style="--i:2"><h3>Chống nhiễu ô</h3><p class="txt">Ô chỉ đổi trạng thái khi trạng thái mới lặp lại N khung hình liên tiếp.</p></div>
+</div>
+<div class="footer"><p>Nguyễn Văn Hoàng · TLU Smart Parking</p><div class="pno"></div></div>
+<aside>Mỗi khu vực có ba mức: bình thường, gần đầy và đầy. Nếu chỉ so với ngưỡng thì khi bãi dao động quanh 85% cảnh báo sẽ bật tắt liên tục, nên em dùng độ trễ 5%: mở ở 85% nhưng chỉ đóng khi xuống dưới 80%. Cảnh báo lỗi camera tự mở và tự đóng. Với camera video, ô chỉ đổi trạng thái khi trạng thái mới lặp lại đủ số khung hình, tránh nhiễu do xe đi ngang qua.</aside>
+</section>

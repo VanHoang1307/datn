@@ -1,0 +1,40 @@
+{
+  "description": "Đồ thị đường đi của bãi mô phỏng PUCPR+ trên khung hình camera CAM-A1 (toạ độ chuẩn hoá 0..1). Nút là điểm giao của các làn xe, cạnh là đoạn đường xe chạy được; mỗi hàng ô đỗ được gắn với làn xe đi vào hàng đó. Khai báo tay theo ảnh camera, dùng cho chức năng điều hướng tới chỗ trống.",
+  "frame": [1280, 720],
+  "entrance": "CONG",
+  "entrance_label": "Cổng chính",
+  "nodes": {
+    "CONG": [0.99, 0.70],
+    "SC": [0.93, 0.70],
+    "S1": [0.83, 0.075],
+    "S2": [0.87, 0.20],
+    "S3": [0.90, 0.345],
+    "S4": [0.93, 0.535],
+    "S5": [0.93, 0.81],
+    "W1": [0.02, 0.075],
+    "W2": [0.0, 0.20],
+    "W3": [0.0, 0.345],
+    "W4": [0.0, 0.535],
+    "W5": [0.02, 0.81]
+  },
+  "edges": [
+    ["CONG", "SC", "lối vào"],
+    ["SC", "S4", "đường trục bên phải"],
+    ["S4", "S3", "đường trục bên phải"],
+    ["S3", "S2", "đường trục bên phải"],
+    ["S2", "S1", "đường trục bên phải"],
+    ["SC", "S5", "đường trục bên phải"],
+    ["S1", "W1", "làn A–B–C"],
+    ["S2", "W2", "làn D–E"],
+    ["S3", "W3", "làn F–G"],
+    ["S4", "W4", "làn H–I"],
+    ["S5", "W5", "làn J–K–L"]
+  ],
+  "rows": {
+    "A": ["S1", "W1"], "B": ["S1", "W1"], "C": ["S1", "W1"],
+    "D": ["S2", "W2"], "E": ["S2", "W2"],
+    "F": ["S3", "W3"], "G": ["S3", "W3"],
+    "H": ["S4", "W4"], "I": ["S4", "W4"],
+    "J": ["S5", "W5"], "K": ["S5", "W5"], "L": ["S5", "W5"]
+  }
+}

@@ -1,0 +1,18 @@
+<section id="thuat-toan" lang="vi">
+<p class="eyebrow">03 · PHÂN TÍCH, THIẾT KẾ</p>
+<h2 class="title">Thuật toán gán ô tô vào vị trí đỗ</h2>
+<div class="card tight"><p class="formula">score(xe c, ô s) = diện tích giao (c, s) ÷ diện tích ô s + 1 nếu tâm xe c nằm trong ô s</p></div>
+<div class="row" style="margin-top:32px;align-items:center">
+<div class="fig" style="flex:0 0 880px"><img src="/_blob/ce29d9476658d80813cbfe7402917263" alt="Minh hoạ: một xe đỗ lệch đè lên ô A và ô B; ô A chứa tâm xe nên có điểm 1,63 và được tính là có xe, ô B điểm 0,08, ô C điểm 0" style="width:846px;height:390px;object-fit:contain"></div>
+<div class="col">
+<ol class="bul">
+<li>Mỗi xe được gán cho ô có điểm cao nhất nếu điểm ≥ 0,3; mỗi xe chiếm tối đa một ô</li>
+<li>Nhiều xe cùng một ô: giữ xe có độ tin cậy cao nhất</li>
+<li>Ô có xe được gán là “có xe”, còn lại là “trống”</li>
+</ol>
+<p class="note">Chia cho diện tích ô để xe lớn hơn ô vẫn được nhận; cộng 1 khi tâm xe trong ô để xe đỗ lệch về đúng ô của nó.</p>
+</div>
+</div>
+<div class="footer"><p>Nguyễn Văn Hoàng · TLU Smart Parking</p><div class="pno"></div></div>
+<aside>Đây là phần thuật toán em đề xuất. Với mỗi xe và mỗi ô, điểm chồng lấn bằng diện tích giao chia cho diện tích ô, cộng thêm 1 nếu tâm xe nằm trong ô. Mỗi xe chỉ được gán cho ô có điểm cao nhất, và chỉ khi điểm từ 0,3 trở lên. Ví dụ trong hình: xe đỗ lệch đè lên cả ô A và ô B, nhưng tâm xe nằm trong ô A nên ô A có điểm 1,63 và được tính là có xe, ô B vẫn trống. Nhờ vậy một xe đỗ lệch không làm hai ô cùng bị tính là có xe.</aside>
+</section>

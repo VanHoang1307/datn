@@ -1,0 +1,22 @@
+<section id="huong-tiep-can" lang="vi">
+<p class="eyebrow">02 · CƠ SỞ LÝ THUYẾT</p>
+<h2 class="title">Ba cách xác định chỗ trống</h2>
+<div class="grid3">
+<div class="card rise" style="--i:0"><p class="tag" style="color:var(--muted)">CẢM BIẾN TẠI TỪNG Ô</p><h3>Chính xác nhưng tốn kém</h3><p class="txt">Chi phí tăng theo số ô; phải thi công, cấp nguồn và bảo trì từng cảm biến.</p></div>
+<div class="card rise" style="--i:1"><p class="tag" style="color:var(--muted)">ĐẾM XE RA / VÀO</p><h3>Rẻ nhưng thiếu vị trí</h3><p class="txt">Chỉ biết tổng số chỗ trống, không biết chỗ trống ở đâu; sai số tích luỹ dần.</p></div>
+<div class="card pick rise" style="--i:2"><p class="tag">CAMERA + HỌC SÂU · ĐỒ ÁN CHỌN</p><h3>Một camera, hàng trăm ô</h3><p class="txt">Tận dụng camera sẵn có; ảnh kết quả giúp người quản lý kiểm chứng trực tiếp.</p></div>
+</div>
+<div class="grow"></div>
+<p class="note" style="margin-bottom:16px">Quy trình của hệ thống: phát hiện ô tô trên toàn ảnh rồi đối chiếu với vùng ô đã khai báo</p>
+<div class="flow rise" style="--i:3">
+<p class="box">Khung hình camera</p>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<p class="box on">YOLOv8m phát hiện ô tô</p>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<p class="box">Gán xe vào vùng ô</p>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<p class="box">Trạng thái 315 ô</p>
+</div>
+<div class="footer"><p>Nguyễn Văn Hoàng · TLU Smart Parking</p><div class="pno"></div></div>
+<aside>Có ba hướng xác định chỗ trống. Cảm biến từng ô chính xác nhưng chi phí tăng theo số ô. Đếm xe ra vào thì rẻ nhưng không biết chỗ trống ở đâu. Em chọn hướng camera kết hợp học sâu: một lần suy luận phát hiện toàn bộ xe, sau đó đối chiếu với vùng của từng ô để suy ra trạng thái. Cách này xử lý được xe đỗ lệch và mô hình không gắn với một bãi cụ thể.</aside>
+</section>

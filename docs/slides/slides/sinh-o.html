@@ -1,0 +1,21 @@
+<section id="sinh-o" lang="vi">
+<p class="eyebrow">04 · XÂY DỰNG HỆ THỐNG</p>
+<h2 class="title">Tự sinh 315 vị trí đỗ từ dữ liệu lịch sử</h2>
+<div class="row">
+<div class="col" style="flex:0 0 990px;gap:12px">
+<div class="fig"><img src="/_blob/bf4c33f068f46ab1428c840c697b51ed" alt="Ảnh kết quả nhận diện bãi đỗ PUCPR+: khung đỏ là ô có xe, khung xanh là ô trống, hộp vàng là ô tô phát hiện được, mỗi ô có mã" style="width:956px;height:538px;object-fit:contain"></div>
+<p class="note">Đỏ: ô có xe · Xanh: ô trống · Vàng: ô tô YOLOv8m phát hiện</p>
+</div>
+<div class="col">
+<ol class="bul bul-sm">
+<li>Gom các hộp xe trong 100 ảnh huấn luyện thành cụm theo IoU ≥ 0,5</li>
+<li>Giữ cụm xuất hiện ở ít nhất 8% số ảnh: đó là một vị trí đỗ</li>
+<li>Nối mỗi ô với ô láng giềng bên phải để gom thành hàng (hàng bị nghiêng theo phối cảnh)</li>
+<li>Đặt mã A01 … L16</li>
+</ol>
+<div class="card tight"><p class="statnum">315 ô</p><p class="num-label">trong 12 hàng A – L, không dùng ảnh kiểm tra</p></div>
+</div>
+</div>
+<div class="footer"><p>Nguyễn Văn Hoàng · TLU Smart Parking</p><div class="pno"></div></div>
+<aside>Để xác định trạng thái ô, hệ thống cần biết vùng của từng ô trên ảnh. Vẽ tay 315 ô rất mất công, nên em viết công cụ tự sinh: vì camera cố định, xe đỗ cùng một ô có hộp gần như trùng nhau qua các ảnh. Gom cụm theo IoU, giữ cụm xuất hiện đủ nhiều, rồi gom thành hàng và đặt mã. Kết quả 315 ô trong 12 hàng. Công cụ chỉ dùng ảnh huấn luyện, để tập kiểm tra được giữ riêng cho đánh giá khách quan.</aside>
+</section>

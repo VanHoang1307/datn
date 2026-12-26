@@ -1,0 +1,22 @@
+<section id="thoi-tiet" lang="vi">
+<p class="eyebrow">05 · KIỂM THỬ, ĐÁNH GIÁ</p>
+<h2 class="title">Ổn định theo thời tiết; ngưỡng tin cậy 0,35</h2>
+<div class="row">
+<div class="col" style="flex:0 0 700px">
+<table class="tbl">
+<tr><th style="width:34%">Thời tiết</th><th style="width:12%;text-align:right">Ảnh</th><th style="width:20%;text-align:right">Accuracy</th><th style="width:16%;text-align:right">F1</th><th style="width:18%;text-align:right">MAE</th></tr>
+<tr><td>Nhiều mây</td><td style="text-align:right">8</td><td style="text-align:right">99,21%</td><td style="text-align:right">0,989</td><td style="text-align:right">2,62</td></tr>
+<tr><td>Mưa</td><td style="text-align:right">9</td><td style="text-align:right">98,38%</td><td style="text-align:right">0,988</td><td style="text-align:right">4,33</td></tr>
+<tr><td>Nắng</td><td style="text-align:right">8</td><td style="text-align:right">98,45%</td><td style="text-align:right">0,981</td><td style="text-align:right">3,25</td></tr>
+<tr class="tr-pick"><td>Toàn bộ</td><td style="text-align:right">25</td><td style="text-align:right">98,67%</td><td style="text-align:right">0,986</td><td style="text-align:right">3,44</td></tr>
+</table>
+<p class="note">Chênh lệch Accuracy giữa các điều kiện dưới 1%. Nắng: bóng đổ, vùng chói. Mưa: mặt đường phản chiếu.</p>
+</div>
+<div class="col">
+<div class="fig"><img src="/_blob/282cb996b3aa804be3b67886b1d57d22" alt="Biểu đồ theo ngưỡng tin cậy 0,25; 0,35; 0,5: Precision tăng, Recall giảm; sai số đếm xe MAE lần lượt 6,60; 3,44; 4,80" style="width:880px;height:311px;object-fit:contain"></div>
+<p class="body">0,25: thêm hộp trùng, MAE 6,6 · 0,50: bỏ sót xe, Recall 0,962 · <b>0,35: F1 0,986, MAE thấp nhất 3,44</b></p>
+</div>
+</div>
+<div class="footer"><p>Nguyễn Văn Hoàng · TLU Smart Parking</p><div class="pno"></div></div>
+<aside>Theo thời tiết, hệ thống ổn định, chênh lệch Accuracy dưới 1%. Trời nhiều mây tốt nhất do ánh sáng đều; trời nắng F1 thấp hơn do bóng đổ và vùng chói; trời mưa sai số đếm lớn hơn do mặt đường phản chiếu. Về ngưỡng tin cậy: 0,25 sinh hộp trùng làm tăng sai số đếm, 0,5 bỏ sót xe bị che khuất. Ngưỡng 0,35 cân bằng nhất nên được chọn làm mặc định.</aside>
+</section>

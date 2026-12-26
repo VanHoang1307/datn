@@ -1,0 +1,14 @@
+<section id="so-sanh" lang="vi">
+<p class="eyebrow">05 · KIỂM THỬ, ĐÁNH GIÁ</p>
+<h2 class="title">Huấn luyện lại là bắt buộc: F1 từ 0,048 lên 0,986</h2>
+<div class="row" style="align-items:center">
+<div class="fig" style="flex:0 0 1010px"><img src="/_blob/e4d5b6392670161c8fcb6cc944cbee52" alt="Biểu đồ cột so sánh ở ngưỡng 0,35: mô hình fine-tune PUCPR+ đạt Accuracy 0,987, Precision 0,988, Recall 0,984, F1 0,986; mô hình gốc COCO đạt Accuracy 0,523, Precision 1,000, Recall 0,025, F1 0,048" style="width:976px;height:430px;object-fit:contain"></div>
+<div class="col">
+<div class="card tight"><p class="tag">RECALL</p><p class="statnum">2,5% → 98,4%</p><p class="num-label">ô có xe được nhận ra</p></div>
+<div class="card tight"><p class="tag">SAI SỐ ĐẾM XE</p><p class="statnum">152,8 → 3,4</p><p class="num-label">xe/ảnh</p></div>
+<p class="note">Mô hình COCO gốc quen ảnh xe ngang tầm mắt, kích thước lớn; xe trong PUCPR+ nhỏ và nhìn từ trên xuống.</p>
+</div>
+</div>
+<div class="footer"><p>Nguyễn Văn Hoàng · TLU Smart Parking</p><div class="pno"></div></div>
+<aside>Để thấy hiệu quả của việc huấn luyện lại, em chạy cùng quy trình với mô hình YOLOv8m gốc trên COCO, chỉ lấy lớp car. Mô hình gốc gần như không nhận ra ô tô nhìn từ trên cao: Recall chỉ 2,5%, nó báo gần như mọi ô là trống. Sau khi huấn luyện trên PUCPR+, F1 tăng từ 0,048 lên 0,986, sai số đếm giảm từ 152,8 xuống 3,4 xe mỗi ảnh.</aside>
+</section>

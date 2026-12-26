@@ -1,0 +1,24 @@
+<section id="hieu-nang" lang="vi">
+<p class="eyebrow">05 · KIỂM THỬ, ĐÁNH GIÁ</p>
+<h2 class="title">Kiểm thử đầy đủ, chạy tốt trên CPU phổ thông</h2>
+<div class="row">
+<div class="col" style="flex:0 0 560px;gap:20px">
+<div class="card tight rise" style="--i:0"><p class="statnum">45 / 45</p><p class="num-label">ca kiểm thử tự động đạt: 11 biển số, 4 thu phí, 3 điều hướng; 16 lỗi đã sửa</p></div>
+<div class="card tight rise" style="--i:1"><p class="statnum">1,26 giây</p><p class="num-label">một lần nhận diện đầy đủ: đọc ảnh, YOLOv8m, gán 315 ô, lưu</p></div>
+<div class="card tight rise" style="--i:2"><p class="statnum">862 ms</p><p class="num-label">suy luận YOLOv8m, PyTorch trên Core i5-6300U, không GPU</p></div>
+</div>
+<div class="col">
+<table class="tbl">
+<tr><th style="width:52%">API</th><th style="width:24%;text-align:right">Trung vị</th><th style="width:24%;text-align:right">p95</th></tr>
+<tr><td>Dashboard (315 ô)</td><td style="text-align:right">115 ms</td><td style="text-align:right">166 ms</td></tr>
+<tr><td>Sự kiện (500 dòng)</td><td style="text-align:right">131 ms</td><td style="text-align:right">149 ms</td></tr>
+<tr><td>Vị trí đỗ (315 ô)</td><td style="text-align:right">41 ms</td><td style="text-align:right">47 ms</td></tr>
+<tr><td>Lần nhận diện (200)</td><td style="text-align:right">39 ms</td><td style="text-align:right">50 ms</td></tr>
+<tr><td>Thống kê (30 ngày)</td><td style="text-align:right">13 ms</td><td style="text-align:right">28 ms</td></tr>
+</table>
+<p class="body">Chu kỳ giám sát 10 giây chỉ dùng khoảng 1,3 giây xử lý; đọc biển số 0,2 giây/ảnh; tìm đường tới 315 ô 7 ms. ONNX Runtime chậm hơn PyTorch 1,5 lần nên hệ thống giữ PyTorch.</p>
+</div>
+</div>
+<div class="footer"><p>Nguyễn Văn Hoàng · TLU Smart Parking</p><div class="pno"></div></div>
+<aside>Hệ thống có 45 ca kiểm thử tự động, gồm thuật toán gán ô, bảo mật, phân quyền, quản lý dữ liệu, nhận diện, cảnh báo, 11 ca cho biển số, 4 ca thu phí và 3 ca điều hướng; tất cả đều đạt. Trên một laptop không có GPU, mỗi lần nhận diện đầy đủ mất khoảng 1,26 giây, các API giao diện đều phản hồi dưới 200 ms. Đọc biển số mất khoảng 0,2 giây mỗi ảnh, tìm đường tới cả 315 ô khoảng 7 mili giây. Với bãi đỗ, trạng thái thay đổi theo phút, nên chu kỳ 10 giây là đủ đáp ứng thời gian thực.</aside>
+</section>

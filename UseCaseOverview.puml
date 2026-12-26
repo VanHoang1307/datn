@@ -1,0 +1,34 @@
+@startuml
+left to right direction
+actor "Quản trị viên" as Admin
+actor "Nhân viên bãi xe" as Staff
+actor "Camera" as Camera
+rectangle "TLU Smart Parking" {
+  usecase "Đăng nhập" as UC1
+  usecase "Xem dashboard tổng quan" as UC2
+  usecase "Theo dõi tình trạng ô đỗ" as UC3
+  usecase "Xem camera giám sát" as UC4
+  usecase "Xem lịch sử nhận diện" as UC5
+  usecase "Xem thống kê bãi xe" as UC6
+  usecase "Quản lý tài khoản và cấu hình" as UC7
+  usecase "Nhận diện ô tô bằng YOLOv8m" as UC8
+}
+Admin -- UC1
+Admin -- UC2
+Admin -- UC3
+Admin -- UC4
+Admin -- UC5
+Admin -- UC6
+Admin -- UC7
+Staff -- UC1
+Staff -- UC2
+Staff -- UC3
+Staff -- UC4
+Camera -- UC8
+UC8 ..> UC3 : cập nhật kết quả
+UC8 ..> UC5 : ghi nhận sự kiện
+note bottom of UC8
+  YOLOv8m là mô-đun xử lý nội bộ,
+  không phải tác nhân người dùng.
+end note
+@enduml

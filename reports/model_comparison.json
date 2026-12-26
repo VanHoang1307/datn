@@ -1,0 +1,296 @@
+[
+ {
+  "model": "yolov8m.pt",
+  "classes": [
+   2
+  ],
+  "images": 25,
+  "slots_per_image": 315,
+  "conf_threshold": 0.25,
+  "slot_overlap_threshold": 0.3,
+  "car_count_MAE": 150.76,
+  "car_count_RMSE": 197.05,
+  "slot_accuracy": 0.5291,
+  "slot_precision": 0.9861,
+  "slot_recall": 0.0369,
+  "slot_f1": 0.0711,
+  "confusion": {
+   "TP": 142,
+   "FP": 2,
+   "FN": 3706,
+   "TN": 4025
+  },
+  "avg_inference_ms_cpu": 739.3,
+  "by_weather": {
+   "Cloudy": {
+    "images": 8,
+    "car_count_MAE": 109.62,
+    "slot_accuracy": 0.6556,
+    "slot_precision": 1.0,
+    "slot_recall": 0.0356,
+    "slot_f1": 0.0687
+   },
+   "Rainy": {
+    "images": 9,
+    "car_count_MAE": 213.78,
+    "slot_accuracy": 0.3354,
+    "slot_precision": 1.0,
+    "slot_recall": 0.0223,
+    "slot_f1": 0.0437
+   },
+   "Sunny": {
+    "images": 8,
+    "car_count_MAE": 121.0,
+    "slot_accuracy": 0.6206,
+    "slot_precision": 0.971,
+    "slot_recall": 0.0656,
+    "slot_f1": 0.1229
+   }
+  },
+  "label": "YOLOv8m COCO gốc (lớp car)"
+ },
+ {
+  "model": "yolov8m.pt",
+  "classes": [
+   2
+  ],
+  "images": 25,
+  "slots_per_image": 315,
+  "conf_threshold": 0.35,
+  "slot_overlap_threshold": 0.3,
+  "car_count_MAE": 152.8,
+  "car_count_RMSE": 198.54,
+  "slot_accuracy": 0.5234,
+  "slot_precision": 1.0,
+  "slot_recall": 0.0247,
+  "slot_f1": 0.0482,
+  "confusion": {
+   "TP": 95,
+   "FP": 0,
+   "FN": 3753,
+   "TN": 4027
+  },
+  "avg_inference_ms_cpu": 710.9,
+  "by_weather": {
+   "Cloudy": {
+    "images": 8,
+    "car_count_MAE": 110.38,
+    "slot_accuracy": 0.6532,
+    "slot_precision": 1.0,
+    "slot_recall": 0.0289,
+    "slot_f1": 0.0562
+   },
+   "Rainy": {
+    "images": 9,
+    "car_count_MAE": 216.33,
+    "slot_accuracy": 0.3277,
+    "slot_precision": 1.0,
+    "slot_recall": 0.0109,
+    "slot_f1": 0.0216
+   },
+   "Sunny": {
+    "images": 8,
+    "car_count_MAE": 123.75,
+    "slot_accuracy": 0.6139,
+    "slot_precision": 1.0,
+    "slot_recall": 0.047,
+    "slot_f1": 0.0898
+   }
+  },
+  "label": "YOLOv8m COCO gốc (lớp car)"
+ },
+ {
+  "model": "yolov8m.pt",
+  "classes": [
+   2
+  ],
+  "images": 25,
+  "slots_per_image": 315,
+  "conf_threshold": 0.5,
+  "slot_overlap_threshold": 0.3,
+  "car_count_MAE": 154.76,
+  "car_count_RMSE": 199.98,
+  "slot_accuracy": 0.5175,
+  "slot_precision": 1.0,
+  "slot_recall": 0.0125,
+  "slot_f1": 0.0246,
+  "confusion": {
+   "TP": 48,
+   "FP": 0,
+   "FN": 3800,
+   "TN": 4027
+  },
+  "avg_inference_ms_cpu": 801.2,
+  "by_weather": {
+   "Cloudy": {
+    "images": 8,
+    "car_count_MAE": 111.75,
+    "slot_accuracy": 0.6488,
+    "slot_precision": 1.0,
+    "slot_recall": 0.0167,
+    "slot_f1": 0.0328
+   },
+   "Rainy": {
+    "images": 9,
+    "car_count_MAE": 217.89,
+    "slot_accuracy": 0.3231,
+    "slot_precision": 1.0,
+    "slot_recall": 0.0042,
+    "slot_f1": 0.0083
+   },
+   "Sunny": {
+    "images": 8,
+    "car_count_MAE": 126.75,
+    "slot_accuracy": 0.6048,
+    "slot_precision": 1.0,
+    "slot_recall": 0.0245,
+    "slot_f1": 0.0478
+   }
+  },
+  "label": "YOLOv8m COCO gốc (lớp car)"
+ },
+ {
+  "model": "runs\\detect\\pucpr_yolov8m\\weights\\best.pt",
+  "classes": null,
+  "images": 25,
+  "slots_per_image": 315,
+  "conf_threshold": 0.25,
+  "slot_overlap_threshold": 0.3,
+  "car_count_MAE": 6.6,
+  "car_count_RMSE": 8.99,
+  "slot_accuracy": 0.9882,
+  "slot_precision": 0.9835,
+  "slot_recall": 0.9925,
+  "slot_f1": 0.988,
+  "confusion": {
+   "TP": 3819,
+   "FP": 64,
+   "FN": 29,
+   "TN": 3963
+  },
+  "avg_inference_ms_cpu": 879.3,
+  "by_weather": {
+   "Cloudy": {
+    "images": 8,
+    "car_count_MAE": 4.25,
+    "slot_accuracy": 0.9925,
+    "slot_precision": 0.9857,
+    "slot_recall": 0.9933,
+    "slot_f1": 0.9895
+   },
+   "Rainy": {
+    "images": 9,
+    "car_count_MAE": 9.78,
+    "slot_accuracy": 0.9859,
+    "slot_precision": 0.9866,
+    "slot_recall": 0.9927,
+    "slot_f1": 0.9897
+   },
+   "Sunny": {
+    "images": 8,
+    "car_count_MAE": 5.38,
+    "slot_accuracy": 0.9865,
+    "slot_precision": 0.9759,
+    "slot_recall": 0.9912,
+    "slot_f1": 0.9835
+   }
+  },
+  "label": "YOLOv8m fine-tune PUCPR+"
+ },
+ {
+  "model": "runs\\detect\\pucpr_yolov8m\\weights\\best.pt",
+  "classes": null,
+  "images": 25,
+  "slots_per_image": 315,
+  "conf_threshold": 0.35,
+  "slot_overlap_threshold": 0.3,
+  "car_count_MAE": 3.44,
+  "car_count_RMSE": 4.74,
+  "slot_accuracy": 0.9867,
+  "slot_precision": 0.9883,
+  "slot_recall": 0.9844,
+  "slot_f1": 0.9863,
+  "confusion": {
+   "TP": 3788,
+   "FP": 45,
+   "FN": 60,
+   "TN": 3982
+  },
+  "avg_inference_ms_cpu": 912.3,
+  "by_weather": {
+   "Cloudy": {
+    "images": 8,
+    "car_count_MAE": 2.62,
+    "slot_accuracy": 0.9921,
+    "slot_precision": 0.9889,
+    "slot_recall": 0.9889,
+    "slot_f1": 0.9889
+   },
+   "Rainy": {
+    "images": 9,
+    "car_count_MAE": 4.33,
+    "slot_accuracy": 0.9838,
+    "slot_precision": 0.9906,
+    "slot_recall": 0.9855,
+    "slot_f1": 0.988
+   },
+   "Sunny": {
+    "images": 8,
+    "car_count_MAE": 3.25,
+    "slot_accuracy": 0.9845,
+    "slot_precision": 0.9833,
+    "slot_recall": 0.9785,
+    "slot_f1": 0.9809
+   }
+  },
+  "label": "YOLOv8m fine-tune PUCPR+"
+ },
+ {
+  "model": "runs\\detect\\pucpr_yolov8m\\weights\\best.pt",
+  "classes": null,
+  "images": 25,
+  "slots_per_image": 315,
+  "conf_threshold": 0.5,
+  "slot_overlap_threshold": 0.3,
+  "car_count_MAE": 4.8,
+  "car_count_RMSE": 7.48,
+  "slot_accuracy": 0.9798,
+  "slot_precision": 0.9968,
+  "slot_recall": 0.9618,
+  "slot_f1": 0.979,
+  "confusion": {
+   "TP": 3701,
+   "FP": 12,
+   "FN": 147,
+   "TN": 4015
+  },
+  "avg_inference_ms_cpu": 817.1,
+  "by_weather": {
+   "Cloudy": {
+    "images": 8,
+    "car_count_MAE": 2.12,
+    "slot_accuracy": 0.9897,
+    "slot_precision": 0.9977,
+    "slot_recall": 0.9733,
+    "slot_f1": 0.9854
+   },
+   "Rainy": {
+    "images": 9,
+    "car_count_MAE": 6.67,
+    "slot_accuracy": 0.9718,
+    "slot_precision": 0.9973,
+    "slot_recall": 0.9611,
+    "slot_f1": 0.9789
+   },
+   "Sunny": {
+    "images": 8,
+    "car_count_MAE": 5.38,
+    "slot_accuracy": 0.979,
+    "slot_precision": 0.9949,
+    "slot_recall": 0.953,
+    "slot_f1": 0.9735
+   }
+  },
+  "label": "YOLOv8m fine-tune PUCPR+"
+ }
+]

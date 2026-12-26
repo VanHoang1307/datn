@@ -1,0 +1,25 @@
+<section id="yolov8" lang="vi">
+<p class="eyebrow">02 · CƠ SỞ LÝ THUYẾT</p>
+<h2 class="title">Mô hình YOLOv8m</h2>
+<div class="row">
+<div class="col" style="flex:0 0 620px">
+<div class="card tight rise" style="--i:0"><h3>Backbone</h3><p class="txt">CSPDarknet với khối C2f, SPPF: trích đặc trưng ở nhiều tỷ lệ.</p></div>
+<div class="card tight rise" style="--i:1"><h3>Neck</h3><p class="txt">PAN-FPN kết hợp đặc trưng nông (chi tiết) và sâu (ngữ nghĩa).</p></div>
+<div class="card tight rise" style="--i:2"><h3>Head</h3><p class="txt">Tách rời, không dùng anchor; hàm mất mát BCE + CIoU + DFL.</p></div>
+</div>
+<div class="col">
+<table class="tbl">
+<tr><th style="width:24%">Mô hình</th><th style="width:20%;text-align:right">Tham số (triệu)</th><th style="width:16%;text-align:right">GFLOPs</th><th style="width:22%;text-align:right">mAP COCO</th><th style="width:18%">Ghi chú</th></tr>
+<tr><td>YOLOv8n</td><td style="text-align:right">3,2</td><td style="text-align:right">8,7</td><td style="text-align:right">37,3</td><td></td></tr>
+<tr><td>YOLOv8s</td><td style="text-align:right">11,2</td><td style="text-align:right">28,6</td><td style="text-align:right">44,9</td><td></td></tr>
+<tr class="tr-pick"><td>YOLOv8m</td><td style="text-align:right">25,9</td><td style="text-align:right">78,9</td><td style="text-align:right">50,2</td><td style="color:var(--blue)">Được chọn</td></tr>
+<tr><td>YOLOv8l</td><td style="text-align:right">43,7</td><td style="text-align:right">165,2</td><td style="text-align:right">52,9</td><td></td></tr>
+<tr><td>YOLOv8x</td><td style="text-align:right">68,2</td><td style="text-align:right">257,8</td><td style="text-align:right">53,9</td><td></td></tr>
+</table>
+<p class="body">Xe trong ảnh rất nhỏ (~38 × 41 px) và đứng sát nhau nên cần mô hình đủ mạnh; bãi đỗ chỉ cần cập nhật vài giây một lần nên tốc độ của bản <b>m</b> là đủ.</p>
+<p class="note">Số liệu theo công bố của Ultralytics: ảnh 640, mAP50-95 trên COCO val2017.</p>
+</div>
+</div>
+<div class="footer"><p>Nguyễn Văn Hoàng · TLU Smart Parking</p><div class="pno"></div></div>
+<aside>YOLO là họ mô hình phát hiện đối tượng một giai đoạn: dự đoán hộp và lớp chỉ trong một lần lan truyền nên rất nhanh. YOLOv8 gồm backbone trích đặc trưng, neck kết hợp đặc trưng nhiều tỷ lệ và head không dùng anchor. Đề cương chọn bản m: 25,9 triệu tham số, cân bằng giữa độ chính xác và tốc độ, phù hợp với xe nhỏ và dày đặc trong ảnh bãi đỗ.</aside>
+</section>
